@@ -1,260 +1,359 @@
 {
- "_about": "Plain-English names and one-line descriptions for each meshed region, written once, each with a cited source. Edit descriptions here only; the page reads this file. Tone is neutral and educational (Ezra decides the final tone). Sources are public reference pages and still need the independent claim check and a link check.",
+ "_about": "Plain-English names and one-line descriptions for each meshed region, written once, each with a cited source that was opened and read on the date shown. Edit descriptions here only; the page reads this file. Tone is neutral and educational (Ezra decides the final tone). Descriptions are paraphrased, never quoted.",
  "claim_check": {
-  "status": "not done",
-  "note": "Must be done by someone other than the author of the descriptions."
+  "status": "see docs/evidence/regions-claim-check.md",
+  "note": "Done by an independent reviewer, not the author of the descriptions."
  },
  "structures": [
   {
    "key": "cerebral-white-matter",
    "name": "cerebral white matter",
-   "description": "Bundles of nerve fibres under the cortex that carry signals between different parts of the brain.",
+   "description": "Tissue under the cortex made of nerve fibres that link different brain regions to each other and to the spinal cord; its myelin coating speeds up signals.",
    "ids": [
     2,
     41
    ],
    "toggle": "white-matter",
    "source": {
-    "title": "White matter",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/white-matter"
+    "title": "Brain (Brain, Spinal Cord, and Nerve Disorders)",
+    "publisher": "Merck Manual Consumer Version",
+    "url": "https://www.merckmanuals.com/home/brain-spinal-cord-and-nerve-disorders/biology-of-the-nervous-system/brain",
+    "last_reviewed": "2025-04",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "cerebral-cortex",
    "name": "cerebral cortex",
-   "description": "The wrinkled outer layer of the brain, involved in thinking, language, planning movement and the senses.",
+   "description": "The folded outer layer of the brain, with ridges and grooves; it supports thinking, language, planning, voluntary movement and making sense of the senses.",
    "ids": [
     3,
     42
    ],
    "toggle": "cortex",
    "source": {
-    "title": "Cerebral cortex",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/cerebral-cortex"
+    "title": "Cerebral Cortex: What It Is, Function & Location",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/articles/23073-cerebral-cortex",
+    "last_reviewed": "2022-05-23",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "lateral-ventricle",
    "name": "lateral ventricle",
-   "description": "A fluid-filled space deep inside each half of the brain; the fluid cushions and nourishes the brain.",
+   "description": "A C-shaped, fluid-filled space inside each half of the brain; it is one of four connected ventricles that make and carry cerebrospinal fluid.",
    "ids": [
     4,
     43
    ],
    "toggle": "ventricles",
    "source": {
-    "title": "Ventricle (brain)",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/ventricle-brain"
+    "title": "Lateral ventricles: Anatomy and function",
+    "publisher": "Kenhub",
+    "url": "https://www.kenhub.com/en/library/anatomy/lateral-ventricles",
+    "last_reviewed": "2023-08-08",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "inferior-lateral-ventricle",
    "name": "inferior lateral ventricle",
-   "description": "The lower arm of the lateral ventricle, a small fluid-filled space that curves into the temporal lobe.",
+   "description": "The lower arm (inferior horn) of the lateral ventricle, a fluid-filled space that runs into the temporal lobe; the hippocampus forms the main part of its floor.",
    "ids": [
     5,
     44
    ],
    "toggle": "ventricles",
    "source": {
-    "title": "Ventricle (brain)",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/ventricle-brain"
+    "title": "Lateral ventricles: Anatomy and function",
+    "publisher": "Kenhub",
+    "url": "https://www.kenhub.com/en/library/anatomy/lateral-ventricles",
+    "last_reviewed": "2023-08-08",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "cerebellum-white-matter",
    "name": "cerebellum white matter",
-   "description": "Nerve fibres inside the cerebellum that connect it with the rest of the brain.",
+   "description": "The inner core of the cerebellum, surrounded by its grey-matter cortex; like other white matter, it relays signals between brain regions.",
    "ids": [
     7,
     46
    ],
    "toggle": "cerebellum",
    "source": {
-    "title": "Cerebellum",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/cerebellum"
-   }
+    "title": "Cerebellum: Anatomy, nuclei and tracts",
+    "publisher": "Kenhub",
+    "url": "https://www.kenhub.com/en/library/anatomy/cerebellum-nuclei-tracts",
+    "last_reviewed": "2023-10-30",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
+   },
+   "also_checked": [
+    {
+     "title": "Gray Matter: What It Is, What It Does & Anatomy",
+     "publisher": "Cleveland Clinic",
+     "url": "https://my.clevelandclinic.org/health/body/24831-grey-matter",
+     "last_reviewed": "2026-02-22",
+     "checked": "2026-12-20",
+     "checked_status": "opened and read"
+    }
+   ]
   },
   {
    "key": "cerebellum-cortex",
    "name": "cerebellum cortex",
-   "description": "The tightly folded outer layer of the cerebellum, which helps with balance and smooth, coordinated movement.",
+   "description": "The outer layer of the cerebellum, a sheet of tissue folded like an accordion; the cerebellum helps with balance and coordinated movement.",
    "ids": [
     8,
     47
    ],
    "toggle": "cerebellum",
    "source": {
-    "title": "Cerebellum",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/cerebellum"
-   }
+    "title": "Cerebellum: What It Is, Function & Anatomy",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/23418-cerebellum",
+    "last_reviewed": "2022-07-07",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
+   },
+   "also_checked": [
+    {
+     "title": "Gray Matter: What It Is, What It Does & Anatomy",
+     "publisher": "Cleveland Clinic",
+     "url": "https://my.clevelandclinic.org/health/body/24831-grey-matter",
+     "last_reviewed": "2026-02-22",
+     "checked": "2026-12-20",
+     "checked_status": "opened and read"
+    }
+   ]
   },
   {
    "key": "thalamus",
    "name": "thalamus",
-   "description": "A relay station deep in the brain that passes sensory signals on to the cortex.",
+   "description": "A relay station near the middle of the brain, above the brainstem; nearly all sensory signals except smell pass through it on the way to the cortex.",
    "ids": [
     10,
     49
    ],
    "toggle": "deep",
    "source": {
-    "title": "Thalamus",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/thalamus"
+    "title": "Thalamus: What It Is, Function, Location & Disorders",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/22652-thalamus",
+    "last_reviewed": "2026-02-05",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "caudate",
    "name": "caudate",
-   "description": "A curved structure deep in the brain that helps with controlling movement and with learning.",
+   "description": "Part of the basal ganglia, a group of structures near the centre of the brain that help filter movement signals and take part in learning and habits.",
    "ids": [
     11,
     50
    ],
    "toggle": "deep",
    "source": {
-    "title": "Caudate nucleus",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/caudate-nucleus"
+    "title": "Basal Ganglia: What It Is, Function & Anatomy",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/23962-basal-ganglia",
+    "last_reviewed": "2022-08-05",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "putamen",
    "name": "putamen",
-   "description": "A rounded structure deep in the brain that helps with controlling movement and learning habits.",
+   "description": "Part of the basal ganglia near the centre of the brain; the group helps decide which movement signals go ahead and takes part in learning and habits.",
    "ids": [
     12,
     51
    ],
    "toggle": "deep",
    "source": {
-    "title": "Putamen",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/putamen"
+    "title": "Basal Ganglia: What It Is, Function & Anatomy",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/23962-basal-ganglia",
+    "last_reviewed": "2022-08-05",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "pallidum",
    "name": "pallidum",
-   "description": "A structure deep in the brain (the globus pallidus) that helps regulate voluntary movement.",
+   "description": "The globus pallidus, part of the basal ganglia near the centre of the brain; the group helps approve or filter the signals that drive movement.",
    "ids": [
     13,
     52
    ],
    "toggle": "deep",
    "source": {
-    "title": "Globus pallidus",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/globus-pallidus"
+    "title": "Basal Ganglia: What It Is, Function & Anatomy",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/23962-basal-ganglia",
+    "last_reviewed": "2022-08-05",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "hippocampus",
    "name": "hippocampus",
-   "description": "A seahorse-shaped structure that helps form new memories and find your way around.",
+   "description": "A seahorse-shaped structure deep in the temporal lobe that helps turn short-term memories into long-term ones and supports your sense of your surroundings.",
    "ids": [
     17,
     53
    ],
    "toggle": "deep",
    "source": {
-    "title": "Hippocampus",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/hippocampus-brain-region"
+    "title": "Hippocampus: What It Is, Function, Location & Damage",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/hippocampus",
+    "last_reviewed": "2024-05-14",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "amygdala",
    "name": "amygdala",
-   "description": "An almond-shaped cluster of cells that takes part in emotions, especially fear and emotional memory.",
+   "description": "A small, almond-shaped structure in the temporal lobe that processes emotion, especially fear, and helps link memories to emotions.",
    "ids": [
     18,
     54
    ],
    "toggle": "deep",
    "source": {
-    "title": "Amygdala",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/amygdala"
+    "title": "Amygdala: What It Is and What It Controls",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/24894-amygdala",
+    "last_reviewed": "2023-04-11",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   },
   {
    "key": "nucleus-accumbens",
    "name": "nucleus accumbens",
-   "description": "A small area deep in the brain involved in reward and motivation.",
+   "description": "An area in the basal forebrain, between the caudate and the putamen, that is part of the brain's reward system and is linked to motivation.",
    "ids": [
     26,
     58
    ],
    "toggle": "deep",
    "source": {
-    "title": "Brain Basics: Know Your Brain",
-    "publisher": "National Institute of Neurological Disorders and Stroke (NIH)",
-    "url": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
-   }
+    "title": "Nucleus accumbens: anatomy and function",
+    "publisher": "Kenhub",
+    "url": "https://www.kenhub.com/en/library/anatomy/nucleus-accumbens-en",
+    "last_reviewed": "2023-10-30",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
+   },
+   "also_checked": [
+    {
+     "title": "Cocaine",
+     "publisher": "National Institute on Drug Abuse (NIH)",
+     "url": "https://nida.nih.gov/research-topics/cocaine",
+     "last_reviewed": "2024-03",
+     "checked": "2026-12-20",
+     "checked_status": "opened and read"
+    }
+   ]
   },
   {
    "key": "ventral-diencephalon",
    "name": "ventral diencephalon",
-   "description": "A region just below the thalamus, including the hypothalamus, that helps regulate hormones, body temperature and sleep.",
+   "description": "A region just below the thalamus that includes the hypothalamus, which manages sleep and waking, body temperature, hunger and thirst, and hormone release.",
    "ids": [
     28,
     60
    ],
    "toggle": "deep",
    "source": {
-    "title": "Hypothalamus",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/hypothalamus"
-   }
+    "title": "Brain (Brain, Spinal Cord, and Nerve Disorders)",
+    "publisher": "Merck Manual Consumer Version",
+    "url": "https://www.merckmanuals.com/home/brain-spinal-cord-and-nerve-disorders/biology-of-the-nervous-system/brain",
+    "last_reviewed": "2025-04",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
+   },
+   "also_checked": [
+    {
+     "title": "Brain: Parts, Function, How It Works & Conditions",
+     "publisher": "Cleveland Clinic",
+     "url": "https://my.clevelandclinic.org/health/body/22638-brain",
+     "last_reviewed": "2025-01-25",
+     "checked": "2026-12-20",
+     "checked_status": "opened and read"
+    },
+    {
+     "title": "Subcortical Segmentation",
+     "publisher": "FreeSurfer Wiki",
+     "url": "https://freesurfer.net/fswiki/SubcorticalSegmentation",
+     "last_reviewed": "2018-01-04",
+     "checked": "2026-12-20",
+     "checked_status": "opened and read"
+    }
+   ]
   },
   {
    "key": "third-ventricle",
    "name": "third ventricle",
-   "description": "A narrow fluid-filled space in the middle of the brain, between the two halves of the thalamus.",
+   "description": "A fluid-filled space within the diencephalon, deep in the brain, that links the lateral ventricles with the fourth ventricle.",
    "ids": [
     14
    ],
    "toggle": "ventricles",
    "source": {
-    "title": "Ventricle (brain)",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/ventricle-brain"
+    "title": "Totally Tubular: The Mystery behind Function and Origin of the Brain Ventricular System",
+    "publisher": "BioEssays, via PubMed Central (NIH)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3003255/",
+    "last_reviewed": "2009-04",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read (first 100,000 of 141,000 characters)"
    }
   },
   {
    "key": "fourth-ventricle",
    "name": "fourth ventricle",
-   "description": "A small fluid-filled space between the brainstem and the cerebellum.",
+   "description": "A fluid-filled space between the cerebellum and the pons of the brainstem; it connects with the spinal cord's central canal and the space around the brain.",
    "ids": [
     15
    ],
    "toggle": "ventricles",
    "source": {
-    "title": "Ventricle (brain)",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/ventricle-brain"
+    "title": "Totally Tubular: The Mystery behind Function and Origin of the Brain Ventricular System",
+    "publisher": "BioEssays, via PubMed Central (NIH)",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3003255/",
+    "last_reviewed": "2009-04",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read (first 100,000 of 141,000 characters)"
    }
   },
   {
    "key": "brainstem",
    "name": "brainstem",
-   "description": "The stalk that joins the brain to the spinal cord; it carries signals up and down and helps control breathing and heart rate.",
+   "description": "The part of the brain that joins it to the spinal cord, made of the midbrain, pons and medulla; it relays messages both ways and helps control breathing and heart rate.",
    "ids": [
     16
    ],
    "toggle": "brainstem",
    "source": {
-    "title": "Brainstem",
-    "publisher": "Encyclopaedia Britannica",
-    "url": "https://www.britannica.com/science/brainstem"
+    "title": "Brainstem: What It Is, Function, Anatomy & Location",
+    "publisher": "Cleveland Clinic",
+    "url": "https://my.clevelandclinic.org/health/body/21598-brainstem",
+    "last_reviewed": "2024-06-12",
+    "checked": "2026-12-20",
+    "checked_status": "opened and read"
    }
   }
  ]
