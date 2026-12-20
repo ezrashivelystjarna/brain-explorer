@@ -26,7 +26,7 @@
   {
    "key": "cerebral-cortex",
    "name": "cerebral cortex",
-   "description": "The folded outer layer of the brain, with ridges and grooves; it supports thinking, language, planning, voluntary movement and making sense of the senses.",
+   "description": "The folded outer layer of the brain, with ridges and grooves; it supports thinking, language, decision-making, voluntary movement and making sense of the senses.",
    "ids": [
     3,
     42
@@ -80,7 +80,7 @@
   {
    "key": "cerebellum-white-matter",
    "name": "cerebellum white matter",
-   "description": "The inner core of the cerebellum, surrounded by its grey-matter cortex; like other white matter, it relays signals between brain regions.",
+   "description": "The inner core of the cerebellum, surrounded by its grey-matter cortex; it holds the deep nuclei and the fibres carrying signals into and out of the cerebellum.",
    "ids": [
     7,
     46
@@ -130,6 +130,13 @@
      "last_reviewed": "2026-02-22",
      "checked": "2026-12-20",
      "checked_status": "opened and read"
+    },
+    {
+     "title": "Cerebellum: Anatomy, nuclei and tracts",
+     "publisher": "Kenhub",
+     "url": "https://www.kenhub.com/en/library/anatomy/cerebellum-nuclei-tracts",
+     "checked": "2026-12-20",
+     "checked_status": "opened and read (independent check: outer layer)"
     }
    ]
   },
@@ -308,7 +315,7 @@
   {
    "key": "third-ventricle",
    "name": "third ventricle",
-   "description": "A fluid-filled space within the diencephalon, deep in the brain, that links the lateral ventricles with the fourth ventricle.",
+   "description": "A fluid-filled space within the diencephalon that links the lateral ventricles with the fourth ventricle.",
    "ids": [
     14
    ],
