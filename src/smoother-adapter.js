@@ -1,17 +1,14 @@
-// Smoothing adapter: smooth(mesh, options) -> mesh.
-//
-// TEMPORARY PLACEHOLDER. The shared smoothing core is being built as a versioned ES module in
-// C:\dev\GitHub\model-smoother (Phase 1). As of 2026-12-20 that repo has no core folder and no git
-// tag yet, so this file passes the mesh through unchanged. The surface already carries the light
-// blur (sigma 0.5 voxel) applied before meshing in mesh.js.
-// When the core and its tag exist, vendor it with its vendor script and replace the body of
-// smooth() with a call into the vendored module. Keep this signature, so nothing else changes.
-// Do not grow a smoother of our own here.
-export const SMOOTHER_STATUS = {
-  placeholder: true,
-  note: "pass-through; replace with the vendored model-smoother core when its tag exists",
-};
+// Smoothing adapter: smooth(mesh, options) -> mesh, backed by the shared smoothing core
+// (C:\dev\GitHub\smoothing-core, tag v1.0.0, vendored by scripts/vendor-core.mjs into
+// vendor/smoothing-core/; never edit that copy). Defaults are the Model Smoother's defaults.
+import * as core from "../vendor/smoothing-core/index.js";
 
-export function smooth(mesh, _options = {}) {
-  return mesh;
+export const SMOOTH_DEFAULTS = { strength: 0.4, passes: 20, protect: 0.85, scale: 12, keepSize: true };
+export const SMOOTHER_STATUS = { placeholder: false, note: "smoothing-core v1.0.0 (see vendor/smoothing-core/VERSION)" };
+
+export function smooth(mesh, options = {}) {
+  const opts = { ...SMOOTH_DEFAULTS, ...options };
+  const cmesh = core.createMesh(mesh.positions, mesh.indices);
+  const positions = core.smooth(cmesh, mesh.positions, opts);
+  return { positions, indices: mesh.indices };
 }

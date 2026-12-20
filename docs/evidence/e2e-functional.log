@@ -2,7 +2,7 @@ PASS exact not-for-diagnosis line visible on the page
 PASS odd-shapes note visible
 PASS file opened
 PASS at least 30 distinct named regions drawn (31)
-   timings {"read_ms":70.60000002384186,"mesh_ms":4043.300000011921,"total_ms":4165.600000023842,"workers":4}, display triangles 1427112
+   timings {"read_ms":57.90000003576279,"mesh_ms":4178.600000023842,"total_ms":4287.399999976158,"workers":4}, display triangles 1427112
    canvas 987x696 variance 7869.4, 3905 colours
 PASS canvas is not blank
 PASS mouse: Left cerebral cortex -> "Left cerebral cortex | The wrinkled outer layer of the brain, involved in thinking, langua"
@@ -14,20 +14,22 @@ PASS mouse: Right hippocampus -> "Right hippocampus | A seahorse-shaped structur
 PASS hidden cortex cannot be hovered
 PASS deliberate off-origin fetch is blocked by CSP and reported (connect-src)
 PASS download is named brain-print.stl
-   export {"triangles":1500000,"bytes":75000084,"ms":1515}
+   export {"triangles":1500000,"bytes":75000084,"ms":2253}
 PASS page still responds afterwards
-   peak page JS heap 13 MB; peak working set of all browser processes 1717 MB
+   peak page JS heap 14 MB; peak working set of all browser processes 1670 MB
 PASS page JS heap <= 2 GB
 PASS all browser processes together <= 2 GB working set (stricter than heap + worker)
 PASS no off-origin requests (14 seen, 0 outside)
 PASS no page errors
-   STL {"watertight":true,"winding_consistent":true,"bodies":1,"degenerate_faces":0,"triangles":1500000,"volume_mm3":1153638.2228778917,"stl_bounds_min":[-74.42587280273438,-80.76697540283203,-75.08897399902344],"stl_bounds_max":[61.35813903808594,90.09538269042969,62.771636962890625],"label_extent_min_centres":[-73.92587280273438,-80.39767456054688,-74.72836303710938],"label_extent_max_centres":[61.074127197265625,89.60232543945312,62.271636962890625],"max_bbox_diff_mm_vs_centres":0.5,"max_bbox_diff_mm_vs_outer_edge":0.2159881591796875,"label_voxel_volume_mm3":1147337}
+   STL {"watertight":true,"winding_consistent":true,"bodies":1,"degenerate_faces":0,"triangles":1500000,"volume_mm3":1153708.2963191078,"stl_bounds_min":[-74.44881439208984,-80.48796844482422,-74.73191833496094],"stl_bounds_max":[60.93516159057617,89.86975860595703,62.733150482177734],"label_extent_min_centres":[-73.92587280273438,-80.39767456054688,-74.72836303710938],"label_extent_max_centres":[61.074127197265625,89.60232543945312,62.271636962890625],"max_bbox_diff_mm_vs_centres":0.5229415893554688,"max_bbox_diff_mm_vs_outer_edge":0.6389656066894531,"label_voxel_volume_mm3":1147337}
 PASS STL watertight with consistent winding
 PASS STL is one body (1)
 PASS STL has no degenerate faces (0)
 PASS STL has <= 1.5 M triangles (1500000)
 PASS STL normals point outward (volume positive)
-PASS STL bounding box within 2 mm of the independent label extent (0.50 mm)
+PASS STL bounding box within 2 mm of the independent label extent (0.52 mm)
+PASS smoothed STL volume within 2% of the label voxel volume (0.56%)
+PASS smoothing moved the surface: mean 0.210 mm, max 1.18 mm
 PASS STL header is generic
 PASS touch context: file opened, regions 31
 PASS tap: Left cerebral cortex -> "Left cerebral cortex | The wrinkled outer layer of the brain, involved in thinking, langua"
@@ -43,7 +45,7 @@ PASS no volume in the tooltip while the switch is off
 PASS mouse: Right cerebral cortex -> "Right cerebral cortex | The wrinkled outer layer of the brain, involved in thinking, langu"
 PASS volume shown with the automated-estimate caption once switched on
 PASS two-halves download is brain-halves.zip
-   halves {"names":["brain-left.stl","brain-right.stl"],"parts":[{"watertight":true,"winding_consistent":true,"bodies":1,"degenerate_faces":0,"triangles":750000,"volume_mm3":572273.4372859054,"min_x":-74.42587280273438,"max_x":-7.425872802734375,"centre_x":-33.0827533756662},{"watertight":true,"winding_consistent":true,"bodies":1,"degenerate_faces":0,"triangles":750000,"volume_mm3":580134.739090904,"min_x":-7.425872802734375,"max_x":61.35813903808594,"centre_x":18.784716505521097}],"sum_volume_mm3":1152408.1763768094,"total_triangles":1500000}
+   halves {"names":["brain-left.stl","brain-right.stl"],"parts":[{"watertight":true,"winding_consistent":true,"bodies":1,"degenerate_faces":0,"triangles":750000,"volume_mm3":572312.3178140777,"min_x":-74.45146942138672,"max_x":-7.365900993347168,"centre_x":-33.082167237144056},{"watertight":true,"winding_consistent":true,"bodies":1,"degenerate_faces":0,"triangles":750000,"volume_mm3":580171.9145366774,"min_x":-7.482801914215088,"max_x":60.935115814208984,"centre_x":18.77845669404168}],"sum_volume_mm3":1152484.232350755,"total_triangles":1500000}
 PASS zip holds brain-left.stl and brain-right.stl
 PASS each half is watertight, consistently wound, one body, no degenerate faces
 PASS left half is on the left of the right half

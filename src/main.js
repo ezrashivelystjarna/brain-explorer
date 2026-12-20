@@ -245,7 +245,7 @@ async function onMessage(e) {
     a.href = URL.createObjectURL(new Blob([m.buffer], { type: "model/stl" }));
     a.download = STL_FILE_NAME;
     document.body.appendChild(a); a.click(); a.remove();
-    state.stl = { triangles: m.triangles, bytes: m.buffer.byteLength, bounds: m.bounds, ms: m.ms };
+    state.stl = { triangles: m.triangles, bytes: m.buffer.byteLength, bounds: m.bounds, shift: m.shift, ms: m.ms };
     $("export").disabled = false;
     status("Saved " + STL_FILE_NAME + " (" + (m.buffer.byteLength / 1e6).toFixed(1) + " MB, " + m.triangles.toLocaleString("en") + " triangles).");
   } else if (m.type === "zip") {

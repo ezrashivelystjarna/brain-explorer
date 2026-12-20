@@ -1,14 +1,14 @@
 {
  "timings_unthrottled_ms": {
-  "read_ms": 70.60000002384186,
-  "mesh_ms": 4043.300000011921,
-  "total_ms": 4165.600000023842,
+  "read_ms": 57.90000003576279,
+  "mesh_ms": 4178.600000023842,
+  "total_ms": 4287.399999976158,
   "workers": 4
  },
  "display_triangles": 1427112,
  "memory": {
-  "peak_page_js_heap_bytes": 12998380,
-  "peak_all_browser_processes_working_set_bytes": 1716563968
+  "peak_page_js_heap_bytes": 13712920,
+  "peak_all_browser_processes_working_set_bytes": 1669808128
  },
  "requests_seen": 14,
  "stl": {
@@ -17,16 +17,16 @@
   "bodies": 1,
   "degenerate_faces": 0,
   "triangles": 1500000,
-  "volume_mm3": 1153638.2228778917,
+  "volume_mm3": 1153708.2963191078,
   "stl_bounds_min": [
-   -74.42587280273438,
-   -80.76697540283203,
-   -75.08897399902344
+   -74.44881439208984,
+   -80.48796844482422,
+   -74.73191833496094
   ],
   "stl_bounds_max": [
-   61.35813903808594,
-   90.09538269042969,
-   62.771636962890625
+   60.93516159057617,
+   89.86975860595703,
+   62.733150482177734
   ],
   "label_extent_min_centres": [
    -73.92587280273438,
@@ -38,9 +38,13 @@
    89.60232543945312,
    62.271636962890625
   ],
-  "max_bbox_diff_mm_vs_centres": 0.5,
-  "max_bbox_diff_mm_vs_outer_edge": 0.2159881591796875,
+  "max_bbox_diff_mm_vs_centres": 0.5229415893554688,
+  "max_bbox_diff_mm_vs_outer_edge": 0.6389656066894531,
   "label_voxel_volume_mm3": 1147337
+ },
+ "smoothing_shift_mm": {
+  "mean_mm": 0.20966803174991908,
+  "max_mm": 1.1836893788144327
  },
  "halves": {
   "names": [
@@ -54,10 +58,10 @@
     "bodies": 1,
     "degenerate_faces": 0,
     "triangles": 750000,
-    "volume_mm3": 572273.4372859054,
-    "min_x": -74.42587280273438,
-    "max_x": -7.425872802734375,
-    "centre_x": -33.0827533756662
+    "volume_mm3": 572312.3178140777,
+    "min_x": -74.45146942138672,
+    "max_x": -7.365900993347168,
+    "centre_x": -33.082167237144056
    },
    {
     "watertight": true,
@@ -65,13 +69,13 @@
     "bodies": 1,
     "degenerate_faces": 0,
     "triangles": 750000,
-    "volume_mm3": 580134.739090904,
-    "min_x": -7.425872802734375,
-    "max_x": 61.35813903808594,
-    "centre_x": 18.784716505521097
+    "volume_mm3": 580171.9145366774,
+    "min_x": -7.482801914215088,
+    "max_x": 60.935115814208984,
+    "centre_x": 18.77845669404168
    }
   ],
-  "sum_volume_mm3": 1152408.1763768094,
+  "sum_volume_mm3": 1152484.232350755,
   "total_triangles": 1500000
  }
 }

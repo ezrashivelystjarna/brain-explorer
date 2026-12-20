@@ -1,0 +1,3 @@
+smoothing-core v1.0.0
+commit 5196af99b30986af028835689cad06ed44bf8c35
+vendored by scripts/vendor-core.mjs. Do not edit; change the core repo, tag it, and re-vendor.

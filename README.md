@@ -25,7 +25,7 @@ npm run test:e2e     # real Chrome: regions, hover, taps, STL checks, no outside
 The end-to-end test needs Chrome and Python with trimesh and nibabel. `tests/run-4core.ps1` repeats the first-render timing with the CPU limited.
 
 ## Smoothing
-The smoother is a pass-through placeholder (`src/smoother-adapter.js`) until the shared core in `model-smoother` has a tagged release; then it is vendored and swapped in behind the same `smooth(mesh, options)` call.
+The print export smooths the outer surface with the shared smoothing core (tag v1.0.0, vendored by `scripts/vendor-core.mjs` into `vendor/smoothing-core/`, never edited) using the Model Smoother's default settings, then reduces the triangle count to 1.5 million or fewer. A test checks the vendored copy against the tag.
 
 ## Settings
 `config.json`: `volumes` (off by default) adds a "Show region volumes" box, labelled as automated estimates. `twoHalves` (off by default, an open decision) adds "Download two halves (zip)": left and right halves cut at the midline, each a closed solid.

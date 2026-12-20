@@ -193,6 +193,10 @@ try {
     check(c.triangles <= 1500000, "STL has <= 1.5 M triangles (" + c.triangles + ")");
     check(c.volume_mm3 > 0, "STL normals point outward (volume positive)");
     check(c.max_bbox_diff_mm_vs_centres <= 2, "STL bounding box within 2 mm of the independent label extent (" + c.max_bbox_diff_mm_vs_centres.toFixed(2) + " mm)");
+    const vd = 100 * (c.volume_mm3 - c.label_voxel_volume_mm3) / c.label_voxel_volume_mm3;
+    check(Math.abs(vd) < 2, "smoothed STL volume within 2% of the label voxel volume (" + vd.toFixed(2) + "%)");
+    check(ex.shift && ex.shift.mean_mm > 0.01 && ex.shift.max_mm < 3, "smoothing moved the surface: mean " + (ex.shift && ex.shift.mean_mm.toFixed(3)) + " mm, max " + (ex.shift && ex.shift.max_mm.toFixed(2)) + " mm");
+    results.smoothing_shift_mm = ex.shift;
     const hdr = readFileSync(stl).subarray(0, 80).toString("latin1").replace(/\0+$/, "");
     check(!/\d{4}/.test(hdr) && hdr.includes("For education and display only"), "STL header is generic");
 

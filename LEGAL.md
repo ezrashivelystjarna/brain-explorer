@@ -21,6 +21,7 @@ Checked 2026-12-20 by the build agent from package files in this repo and from k
 | three (with examples/jsm OrbitControls) | 0.187.0 | MIT | https://github.com/mrdoob/three.js (text in `vendor/licenses/three-LICENSE.txt`) | 2026-12-20, from `node_modules/three/LICENSE` |
 | NIfTI reader | none (own code, `src/nifti.js`) | Apache-2.0 (this repo) | adapted from disc-to-brain Phase 0 | 2026-12-20. No NIfTI library is used, so there is no third-party NIfTI licence to carry. |
 | Marching tetrahedra, hole fill, blur, decimation, STL writer | none (own code) | Apache-2.0 (this repo) | `src/mesh.js`, `src/stl.js`, adapted from disc-to-brain Phase 0 | 2026-12-20 |
+| smoothing-core | v1.0.0 (5196af9) | Apache-2.0 | C:\\dev\\GitHub\\smoothing-core, `vendor/smoothing-core/LICENSE` | 2026-12-20 |
 | gzip | the browser's built-in `DecompressionStream` | n/a | https://developer.mozilla.org/docs/Web/API/DecompressionStream | 2026-12-20 |
 
 ## Styles and fonts (in `vendor/`)

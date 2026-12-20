@@ -1,5 +1,5 @@
 built dist/
 PASS throttled: file opened
-   throttled timings {"read_ms":47.39999997615814,"mesh_ms":6741.5,"total_ms":7001.900000035763,"workers":4}, logical processors visible 24
-PASS throttled 4x: file chosen to first full frame 7.0 s <= 60 s
+   throttled timings {"read_ms":65.10000002384186,"mesh_ms":6625.600000023842,"total_ms":6866.800000011921,"workers":4}, logical processors visible 24
+PASS throttled 4x: file chosen to first full frame 6.9 s <= 60 s
 ALL PASSED
