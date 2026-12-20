@@ -28,7 +28,7 @@ The end-to-end test needs Chrome and Python with trimesh and nibabel. `tests/run
 The smoother is a pass-through placeholder (`src/smoother-adapter.js`) until the shared core in `model-smoother` has a tagged release; then it is vendored and swapped in behind the same `smooth(mesh, options)` call.
 
 ## Settings
-`config.json`: `volumes` (off by default) adds a "Show region volumes" box, labelled as automated estimates.
+`config.json`: `volumes` (off by default) adds a "Show region volumes" box, labelled as automated estimates. `twoHalves` (off by default, an open decision) adds "Download two halves (zip)": left and right halves cut at the midline, each a closed solid.
 
 ## Licence
 Apache-2.0, see `LICENSE`, `NOTICE` and `LEGAL.md`.

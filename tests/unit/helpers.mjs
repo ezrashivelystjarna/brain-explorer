@@ -55,3 +55,6 @@ export function topology({ positions, indices }) {
   for (const v of used) roots.add(find(v));
   return { closed, components: roots.size, degenerate, triangles: indices.length / 3 };
 }
+
+import { crc32 } from "node:zlib";
+export const zlibCrc32 = (u8) => crc32(u8);

@@ -1,14 +1,14 @@
 {
  "timings_unthrottled_ms": {
-  "read_ms": 56.09999996423721,
-  "mesh_ms": 4107.5,
-  "total_ms": 4217.5,
+  "read_ms": 70.60000002384186,
+  "mesh_ms": 4043.300000011921,
+  "total_ms": 4165.600000023842,
   "workers": 4
  },
  "display_triangles": 1427112,
  "memory": {
-  "peak_page_js_heap_bytes": 13708392,
-  "peak_all_browser_processes_working_set_bytes": 1896456192
+  "peak_page_js_heap_bytes": 12998380,
+  "peak_all_browser_processes_working_set_bytes": 1716563968
  },
  "requests_seen": 14,
  "stl": {
@@ -41,5 +41,37 @@
   "max_bbox_diff_mm_vs_centres": 0.5,
   "max_bbox_diff_mm_vs_outer_edge": 0.2159881591796875,
   "label_voxel_volume_mm3": 1147337
+ },
+ "halves": {
+  "names": [
+   "brain-left.stl",
+   "brain-right.stl"
+  ],
+  "parts": [
+   {
+    "watertight": true,
+    "winding_consistent": true,
+    "bodies": 1,
+    "degenerate_faces": 0,
+    "triangles": 750000,
+    "volume_mm3": 572273.4372859054,
+    "min_x": -74.42587280273438,
+    "max_x": -7.425872802734375,
+    "centre_x": -33.0827533756662
+   },
+   {
+    "watertight": true,
+    "winding_consistent": true,
+    "bodies": 1,
+    "degenerate_faces": 0,
+    "triangles": 750000,
+    "volume_mm3": 580134.739090904,
+    "min_x": -7.425872802734375,
+    "max_x": 61.35813903808594,
+    "centre_x": 18.784716505521097
+   }
+  ],
+  "sum_volume_mm3": 1152408.1763768094,
+  "total_triangles": 1500000
  }
 }

@@ -9,3 +9,4 @@ For education and display only. Not a medical device. Not for diagnosis or treat
 - Download one print-ready, watertight brain as `brain-print.stl` (binary, at most 1.5 million triangles).
 - Smoothing is a pass-through placeholder until the shared smoother core is tagged.
 - Region volumes exist behind a switch in `config.json`, off by default.
+- Two-halves export (zip of two closed STL files) behind `twoHalves` in `config.json`, off by default.

@@ -213,7 +213,7 @@ try {
     // ===== 2b. volumes switch: hidden by default, and when enabled in config it is unticked and captioned
     check(await tp.page.locator("#volumes-switch").isHidden(), "volumes switch is hidden by default");
     const v = await newContext();
-    await v.ctx.route("**/config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ volumes: true, displayTriangleCap: 160000, printTriangleCap: 1500000 }) }));
+    await v.ctx.route("**/config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ volumes: true, twoHalves: true, displayTriangleCap: 160000, printTriangleCap: 1500000 }) }));
     const vp = await openApp(v.ctx);
     check(await vp.page.locator("#volumes-switch").isVisible() && !(await vp.page.locator("#volumes").isChecked()), "volumes switch shown when enabled in config, and unticked");
     check((await vp.page.locator("#volumes-switch").innerText()).includes("automated estimates"), "volumes caption says automated estimates");
@@ -223,6 +223,21 @@ try {
     await vp.page.check("#volumes");
     await hoverExpect(vp.page, 42, "Right cerebral cortex");
     check(/cm\u00b3 \(automated estimate\)/.test(await vp.page.locator("#tip").innerText()), "volume shown with the automated-estimate caption once switched on");
+    // ===== 2c. stretch: two halves (D7) when switched on in config
+    const dz = vp.page.waitForEvent("download", { timeout: 300000 });
+    await vp.page.click("#export-halves");
+    const zd = await dz;
+    check(zd.suggestedFilename() === "brain-halves.zip", "two-halves download is brain-halves.zip");
+    const zipPath = join(art, "brain-halves.zip");
+    await zd.saveAs(zipPath);
+    const hv = JSON.parse(py([join(here, "check_halves.py"), zipPath, String(c.volume_mm3)]));
+    results.halves = hv;
+    console.log("   halves " + JSON.stringify(hv));
+    check(hv.names.join() === "brain-left.stl,brain-right.stl", "zip holds brain-left.stl and brain-right.stl");
+    check(hv.parts.every((q) => q.watertight && q.winding_consistent && q.bodies === 1 && q.degenerate_faces === 0), "each half is watertight, consistently wound, one body, no degenerate faces");
+    check(hv.parts[0].max_x < hv.parts[1].min_x + 3 && hv.parts[0].centre_x < hv.parts[1].centre_x, "left half is on the left of the right half");
+    check(Math.abs(hv.sum_volume_mm3 - c.volume_mm3) / c.volume_mm3 <= 0.02, "halves add up to the whole within 2% (" + (100 * (hv.sum_volume_mm3 - c.volume_mm3) / c.volume_mm3).toFixed(2) + "%)");
+    check(hv.total_triangles <= 1500000, "halves together <= 1.5 M triangles (" + hv.total_triangles + ")");
     await v.ctx.close(); rmSync(v.profile, { recursive: true, force: true });
     await t.ctx.close(); rmSync(t.profile, { recursive: true, force: true });
 

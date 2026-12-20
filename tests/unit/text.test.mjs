@@ -40,6 +40,7 @@ test("nothing in the page points at another site", () => {
 
 test("region volumes are off by default (decision D4 open)", () => {
   assert.equal(JSON.parse(read("config.json")).volumes, false);
+  assert.equal(JSON.parse(read("config.json")).twoHalves, false, "two halves is a stretch, D7 open");
   assert.match(read("index.html"), /id="volumes-switch" hidden/);
 });
 

@@ -16,7 +16,7 @@ const GROUP_TOKEN = {
   cerebellum: "--fr-series-4", brainstem: "--fr-series-3", ventricles: "--fr-tag-4",
 };
 
-let config = { volumes: false, displayTriangleCap: 250000, printTriangleCap: 1500000 };
+let config = { volumes: false, twoHalves: false, displayTriangleCap: 250000, printTriangleCap: 1500000 };
 let table = null, labels = null;
 const meshes = new Map(); // id -> { mesh, pick, region }
 const hidden = new Set(); // toggle keys switched off
@@ -236,7 +236,7 @@ async function onMessage(e) {
     await new Promise((r) => requestAnimationFrame(() => r()));
     state.timings = { ...timings, total_ms: now() - tOpen, workers: POOL };
     $("drop").hidden = true;
-    $("export").disabled = false;
+    $("export").disabled = false; $("export-halves").disabled = false;
     status(meshes.size + " regions. Point at one, or tap it, to see its name.");
     state.ready = true;
   } else if (m.type === "stl") {
@@ -248,6 +248,15 @@ async function onMessage(e) {
     state.stl = { triangles: m.triangles, bytes: m.buffer.byteLength, bounds: m.bounds, ms: m.ms };
     $("export").disabled = false;
     status("Saved " + STL_FILE_NAME + " (" + (m.buffer.byteLength / 1e6).toFixed(1) + " MB, " + m.triangles.toLocaleString("en") + " triangles).");
+  } else if (m.type === "zip") {
+    bar.hidden = true;
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(new Blob([m.buffer], { type: "application/zip" }));
+    a.download = "brain-halves.zip";
+    document.body.appendChild(a); a.click(); a.remove();
+    state.zip = { triangles: m.triangles, bytes: m.buffer.byteLength, ms: m.ms };
+    $("export").disabled = false; $("export-halves").disabled = false;
+    status("Saved brain-halves.zip (" + (m.buffer.byteLength / 1e6).toFixed(1) + " MB).");
   } else if (m.type === "error") {
     opening = null; bar.hidden = true; state.error = m.message; $("export").disabled = !state.ready;
     status("Could not use this file: " + m.message);
@@ -258,7 +267,7 @@ for (const w of workers) w.onmessage = onMessage;
 async function openFile(file) {
   if (!table) { pendingOpen = file; return; }
   state.ready = false; state.error = null; state.triangles = 0; state.timings = {};
-  $("export").disabled = true;
+  $("export").disabled = true; $("export-halves").disabled = true;
   clearMeshes();
   tOpen = now();
   status("Reading " + file.name + " ...");
@@ -281,6 +290,11 @@ stage.addEventListener("drop", (e) => {
   e.preventDefault(); stage.classList.remove("over");
   if (e.dataTransfer.files[0]) openFile(e.dataTransfer.files[0]);
 });
+$("export-halves").addEventListener("click", () => {
+  $("export").disabled = true; $("export-halves").disabled = true; bar.hidden = false; bar.value = 0;
+  const side = (s) => [...table.values()].filter((r) => r.side === s).map((r) => r.id);
+  workers[0].postMessage({ type: "exportHalves", ids: [...table.keys()], leftIds: side("left"), rightIds: side("right"), printCap: config.printTriangleCap });
+});
 $("volumes").addEventListener("change", (e) => { showVolumes = e.target.checked; });
 
 // test hook: first pixel (on a coarse grid) where a region shows, so a test can really hover it
@@ -299,6 +313,7 @@ async function init() {
   table = buildRegionTable(labels, regions);
   buildToggles();
   $("volumes-switch").hidden = !config.volumes;
+  $("export-halves").hidden = !config.twoHalves;
   resize();
   state.initDone = true;
   if (pendingOpen) openFile(pendingOpen);

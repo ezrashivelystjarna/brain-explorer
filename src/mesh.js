@@ -241,6 +241,43 @@ export function meshBrain(vol, meshLabelIds) {
   return toMm(marchingTets(field, dims, 0.5), origin, vol.affine);
 }
 
+// x (in mm) of a voxel through the affine.
+const xMm = (A, i, j, k) => A[0][0] * i + A[0][1] * j + A[0][2] * k + A[0][3];
+
+// Midline in mm along x ({ mid, leftLow }: leftLow is true when the left side has the smaller x): halfway between the average x of the left-hemisphere labels and the
+// average x of the right-hemisphere labels.
+export function findMidline(vol, leftIds, rightIds) {
+  const [nx, ny, nz] = vol.dims, A = vol.affine, d = vol.data;
+  const L = new Uint8Array(65536), R = new Uint8Array(65536);
+  for (const id of leftIds) L[id] = 1;
+  for (const id of rightIds) R[id] = 1;
+  let sl = 0, nl = 0, sr = 0, nr = 0, i = 0;
+  for (let z = 0; z < nz; z++) for (let y = 0; y < ny; y++) for (let x = 0; x < nx; x++, i++) {
+    const v = d[i];
+    if (L[v]) { sl += xMm(A, x, y, z); nl++; } else if (R[v]) { sr += xMm(A, x, y, z); nr++; }
+  }
+  if (!nl || !nr) throw new Error("Could not find both hemispheres in this file.");
+  return { mid: (sl / nl + sr / nr) / 2, leftLow: sl / nl < sr / nr };
+}
+
+// One side of the brain as its own closed solid, cut flat at x = midX (mm).
+export function meshBrainHalf(vol, meshLabelIds, side, { mid: midX, leftLow }) {
+  const wanted = new Uint8Array(65536);
+  for (const id of meshLabelIds) wanted[id] = 1;
+  const { mask, dims, origin } = buildMask(vol, wanted);
+  const A = vol.affine;
+  let p = 0;
+  for (let z = 0; z < dims[2]; z++) for (let y = 0; y < dims[1]; y++) for (let x = 0; x < dims[0]; x++, p++) {
+    if (!mask[p]) continue;
+    const left = (xMm(A, x + origin[0], y + origin[1], z + origin[2]) < midX) === leftLow;
+    if ((side === "left") !== left) mask[p] = 0;
+  }
+  fillHoles(mask, dims);
+  largestComponent(mask, dims);
+  const field = blur(mask, dims, 0.5);
+  return toMm(marchingTets(field, dims, 0.5), origin, A);
+}
+
 // Volume in mm3 per label (used only by the optional, off-by-default volumes switch).
 export function labelVolumes(vol) {
   const vv = Math.abs(det3(vol.affine));

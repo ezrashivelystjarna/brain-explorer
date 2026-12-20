@@ -1,6 +1,7 @@
 {
-  "_about": "Feature switches. Region volumes are off by default (decision D4 is open). Set volumes to true to show a 'Show region volumes' checkbox, still unticked by default.",
+  "_about": "Feature switches. Region volumes are off by default (decision D4 is open). Set volumes to true to show a 'Show region volumes' checkbox, still unticked by default. twoHalves (decision D7 open) adds a 'Download two halves (zip)' button when true.",
   "volumes": false,
+  "twoHalves": false,
   "displayTriangleCap": 160000,
   "printTriangleCap": 1500000
 }
