@@ -1,0 +1,259 @@
+// End-to-end check in installed Chrome (headless, own temporary profile), against a local static
+// server that applies the _headers file (so the strict CSP is really in force).
+// Real-time waits for WebGL (headless WebGL screenshots come out blank otherwise, see Proteus GOTCHAS).
+// Usage: node tests/e2e.mjs            (functional run)
+//        E2E_THROTTLE=1 node tests/e2e.mjs   (also CDP 4x CPU throttling; run via tests/run-4core.ps1)
+import { chromium } from "playwright-core";
+import http from "node:http";
+import { spawnSync } from "node:child_process";
+import { mkdirSync, writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync } from "node:fs";
+import { dirname, join, resolve, extname } from "node:path";
+import { fileURLToPath } from "node:url";
+import os from "node:os";
+
+const here = dirname(fileURLToPath(import.meta.url));
+const root = resolve(here, "..");
+const dist = join(root, "dist");
+const art = join(here, "artifacts");
+mkdirSync(art, { recursive: true });
+const FIXTURE = join(here, "fixtures", "phase0-labels.nii.gz");
+const LABELS_JSON = join(root, "labels.json");
+const PY = process.env.E2E_PYTHON || "python";
+const DISCLAIMER = "For education and display only. Not a medical device. Not for diagnosis or treatment.";
+const THROTTLE = process.env.E2E_THROTTLE === "1";
+
+let failures = 0;
+const results = {};
+const check = (ok, msg) => { console.log((ok ? "PASS " : "FAIL ") + msg); if (!ok) failures++; };
+const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+// ---- static server with the _headers file applied
+const headerBlock = readFileSync(join(dist, "_headers"), "utf8").split("\n").slice(1).map((l) => l.trim()).filter(Boolean)
+  .map((l) => [l.slice(0, l.indexOf(":")), l.slice(l.indexOf(":") + 1).trim()]);
+const MIME = { ".html": "text/html", ".js": "text/javascript", ".css": "text/css", ".json": "application/json", ".woff2": "font/woff2", ".txt": "text/plain" };
+const server = http.createServer((req, res) => {
+  const p = decodeURIComponent(new URL(req.url, "http://x").pathname);
+  const f = join(dist, p === "/" ? "index.html" : p);
+  if (!f.startsWith(dist) || !existsSync(f) || f === dist) { res.writeHead(404); res.end("not found"); return; }
+  const h = { "Content-Type": MIME[extname(f)] || "application/octet-stream" };
+  for (const [k, v] of headerBlock) h[k] = v;
+  res.writeHead(200, h);
+  res.end(readFileSync(f));
+});
+await new Promise((r) => server.listen(0, "127.0.0.1", r));
+const ORIGIN = "http://127.0.0.1:" + server.address().port;
+
+const py = (args) => {
+  const r = spawnSync(PY, ["-I", ...args], { encoding: "utf8", windowsHide: true });
+  if (r.status !== 0) throw new Error("python failed: " + r.stderr);
+  return r.stdout.trim().split("\n").pop();
+};
+
+// Sum of working-set bytes of every chrome.exe whose command line mentions our temporary profile.
+function chromeMemory(profileDir) {
+  const leaf = profileDir.split(/[\\/]/).pop();
+  const ps = `(Get-CimInstance Win32_Process -Filter "Name='chrome.exe'" | Where-Object { $_.CommandLine -like '*${leaf}*' } | Measure-Object WorkingSetSize -Sum).Sum`;
+  const r = spawnSync("powershell", ["-NoProfile", "-Command", ps], { encoding: "utf8", windowsHide: true });
+  return Number(r.stdout.trim()) || 0;
+}
+
+const launchArgs = ["--enable-unsafe-swiftshader", "--ignore-gpu-blocklist", "--use-angle=swiftshader", "--hide-scrollbars"];
+async function newContext(opts = {}) {
+  const profile = mkdtempSync(join(os.tmpdir(), "be-e2e-"));
+  const ctx = await chromium.launchPersistentContext(profile, {
+    channel: "chrome", headless: true, args: launchArgs, acceptDownloads: true,
+    viewport: { width: 1280, height: 800 }, ...opts,
+  });
+  return { ctx, profile };
+}
+async function openApp(ctx, extra = {}) {
+  const page = await ctx.newPage();
+  const requests = [], problems = [], consoleErrors = [];
+  page.on("request", (r) => requests.push(r.url()));
+  page.on("pageerror", (e) => problems.push(String(e)));
+  page.on("console", (m) => { if (m.type() === "error") consoleErrors.push(m.text()); });
+  await page.goto(ORIGIN + "/index.html");
+  await page.waitForFunction(() => window.__be && window.__be.initDone, null, { timeout: 30000 });
+  return { page, requests, problems, consoleErrors };
+}
+async function loadFile(page) {
+  await page.setInputFiles("#file", FIXTURE);
+  await page.waitForFunction(() => window.__be.ready || window.__be.error, null, { timeout: 300000, polling: 250 });
+  return page.evaluate(() => ({ error: window.__be.error, timings: window.__be.timings, regions: window.__be.regionsLoaded, triangles: window.__be.triangles }));
+}
+async function canvasStats(page) {
+  return page.evaluate(() => {
+    const c = document.getElementById("view");
+    const t = document.createElement("canvas"); t.width = c.width; t.height = c.height;
+    const g = t.getContext("2d"); g.drawImage(c, 0, 0);
+    const d = g.getImageData(0, 0, t.width, t.height).data;
+    let n = 0, s = 0, s2 = 0; const seen = new Set();
+    for (let i = 0; i < d.length; i += 16) {
+      const v = 0.3 * d[i] + 0.59 * d[i + 1] + 0.11 * d[i + 2];
+      n++; s += v; s2 += v * v; seen.add((d[i] << 16) | (d[i + 1] << 8) | d[i + 2]);
+    }
+    const mean = s / n;
+    return { variance: s2 / n - mean * mean, colours: seen.size, w: c.width, h: c.height };
+  });
+}
+async function hoverExpect(page, id, expectName, how = "mouse") {
+  const px = await page.evaluate((i) => window.__be.findPixel(i), id);
+  if (!px) { check(false, `find a visible pixel for ${expectName}`); return; }
+  if (how === "mouse") { await page.mouse.move(px.x - 3, px.y - 3); await page.mouse.move(px.x, px.y); }
+  else await page.touchscreen.tap(px.x, px.y);
+  await page.waitForFunction(() => !document.getElementById("tip").hidden, null, { timeout: 5000 }).catch(() => {});
+  const text = await page.locator("#tip").innerText().catch(() => "");
+  check(text.split("\n")[0].trim() === expectName && text.length > expectName.length + 20, `${how}: ${expectName} -> "${text.split("\n").slice(0, 2).join(" | ").slice(0, 90)}"`);
+}
+
+try {
+  if (!THROTTLE) {
+    // ===== 1. functional run
+    const { ctx, profile } = await newContext();
+    const { page, requests, problems, consoleErrors } = await openApp(ctx);
+
+    check((await page.locator("#disclaimer").innerText()) === DISCLAIMER && await page.locator("#disclaimer").isVisible(), "exact not-for-diagnosis line visible on the page");
+    check((await page.locator("#odd-shapes").innerText()).startsWith("Odd shapes usually mean the software struggled with your scan"), "odd-shapes note visible");
+
+    let peakWs = 0, peakHeap = 0;
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Performance.enable");
+    const poll = setInterval(async () => {
+      peakWs = Math.max(peakWs, chromeMemory(profile));
+      try { const m = await cdp.send("Performance.getMetrics"); peakHeap = Math.max(peakHeap, m.metrics.find((x) => x.name === "JSHeapUsedSize").value); } catch {}
+    }, 1500);
+
+    const st = await loadFile(page);
+    check(!st.error, "file opened" + (st.error ? " (" + st.error + ")" : ""));
+    check(st.regions >= 30, `at least 30 distinct named regions drawn (${st.regions})`);
+    console.log("   timings " + JSON.stringify(st.timings) + ", display triangles " + st.triangles);
+    results.timings_unthrottled_ms = st.timings; results.display_triangles = st.triangles;
+
+    await sleep(3000); // real-time wait: software WebGL needs the clock to paint
+    const px = await canvasStats(page);
+    console.log("   canvas " + px.w + "x" + px.h + " variance " + px.variance.toFixed(1) + ", " + px.colours + " colours");
+    check(px.variance > 50 && px.colours > 20, "canvas is not blank");
+    await page.screenshot({ path: join(art, "explorer-all.png") });
+
+    // 5 known regions by mouse hover (outer parts first, then inner parts after hiding cortex and white matter)
+    await hoverExpect(page, 3, "Left cerebral cortex");
+    await hoverExpect(page, 42, "Right cerebral cortex");
+    await hoverExpect(page, 16, "Brainstem");
+    await page.uncheck('input[data-group="cortex"]');
+    await page.uncheck('input[data-group="white-matter"]');
+    await sleep(500);
+    await page.screenshot({ path: join(art, "explorer-inside.png") });
+    await hoverExpect(page, 10, "Left thalamus");
+    await hoverExpect(page, 17, "Left hippocampus");
+    await hoverExpect(page, 53, "Right hippocampus");
+    // toggled-off parts really are gone
+    const goneId = await page.evaluate(() => window.__be.findPixel(3));
+    check(goneId === null, "hidden cortex cannot be hovered");
+    await page.check('input[data-group="cortex"]'); await page.check('input[data-group="white-matter"]');
+
+    // CSP: a deliberate violation is blocked and reported
+    const csp = await page.evaluate(() => new Promise((resolve) => {
+      let violated = null;
+      document.addEventListener("securitypolicyviolation", (e) => { violated = e.violatedDirective; });
+      fetch("https://example.com/").then(() => resolve({ blocked: false }), () => setTimeout(() => resolve({ blocked: true, violated }), 200));
+    }));
+    check(csp.blocked && /connect-src/.test(csp.violated || ""), "deliberate off-origin fetch is blocked by CSP and reported (" + csp.violated + ")");
+
+    // export
+    const dl = page.waitForEvent("download", { timeout: 300000 });
+    await page.click("#export");
+    const d = await dl;
+    check(d.suggestedFilename() === "brain-print.stl", "download is named brain-print.stl");
+    const stl = join(art, "brain-print.stl");
+    await d.saveAs(stl);
+    clearInterval(poll);
+    peakWs = Math.max(peakWs, chromeMemory(profile));
+    const ex = await page.evaluate(() => window.__be.stl);
+    console.log("   export " + JSON.stringify({ triangles: ex.triangles, bytes: ex.bytes, ms: Math.round(ex.ms) }));
+    const alive = await page.evaluate(() => 1 + 1);
+    check(alive === 2, "page still responds afterwards");
+    console.log(`   peak page JS heap ${(peakHeap / 1e6).toFixed(0)} MB; peak working set of all browser processes ${(peakWs / 1e6).toFixed(0)} MB`);
+    check(peakHeap < 2e9, "page JS heap <= 2 GB");
+    check(peakWs < 2e9, "all browser processes together <= 2 GB working set (stricter than heap + worker)");
+    results.memory = { peak_page_js_heap_bytes: peakHeap, peak_all_browser_processes_working_set_bytes: peakWs };
+
+    const outside = requests.filter((u) => !(u.startsWith(ORIGIN + "/") || u.startsWith("blob:") || u.startsWith("data:")));
+    check(outside.length === 0, `no off-origin requests (${requests.length} seen, ${outside.length} outside)`);
+    check(problems.length === 0, "no page errors" + (problems.length ? ": " + problems[0] : ""));
+    results.requests_seen = requests.length;
+    await ctx.close(); rmSync(profile, { recursive: true, force: true });
+
+    // STL checks in Python with trimesh and an independent label extent
+    const c = JSON.parse(py([join(here, "check_stl.py"), stl, FIXTURE, LABELS_JSON]));
+    results.stl = c;
+    console.log("   STL " + JSON.stringify(c));
+    check(c.watertight && c.winding_consistent, "STL watertight with consistent winding");
+    check(c.bodies === 1, "STL is one body (" + c.bodies + ")");
+    check(c.degenerate_faces === 0, "STL has no degenerate faces (" + c.degenerate_faces + ")");
+    check(c.triangles <= 1500000, "STL has <= 1.5 M triangles (" + c.triangles + ")");
+    check(c.volume_mm3 > 0, "STL normals point outward (volume positive)");
+    check(c.max_bbox_diff_mm_vs_centres <= 2, "STL bounding box within 2 mm of the independent label extent (" + c.max_bbox_diff_mm_vs_centres.toFixed(2) + " mm)");
+    const hdr = readFileSync(stl).subarray(0, 80).toString("latin1").replace(/\0+$/, "");
+    check(!/\d{4}/.test(hdr) && hdr.includes("For education and display only"), "STL header is generic");
+
+    // ===== 2. touch: same names under taps
+    const t = await newContext({ hasTouch: true, viewport: { width: 1000, height: 800 } });
+    const tp = await openApp(t.ctx);
+    const ts = await loadFile(tp.page);
+    check(!ts.error && ts.regions >= 30, "touch context: file opened, regions " + ts.regions);
+    await sleep(2000);
+    await hoverExpect(tp.page, 3, "Left cerebral cortex", "tap");
+    await hoverExpect(tp.page, 42, "Right cerebral cortex", "tap");
+    await hoverExpect(tp.page, 16, "Brainstem", "tap");
+    await tp.page.uncheck('input[data-group="cortex"]'); await tp.page.uncheck('input[data-group="white-matter"]');
+    await sleep(500);
+    await hoverExpect(tp.page, 10, "Left thalamus", "tap");
+    await hoverExpect(tp.page, 17, "Left hippocampus", "tap");
+
+    // ===== 2b. volumes switch: hidden by default, and when enabled in config it is unticked and captioned
+    check(await tp.page.locator("#volumes-switch").isHidden(), "volumes switch is hidden by default");
+    const v = await newContext();
+    await v.ctx.route("**/config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ volumes: true, displayTriangleCap: 160000, printTriangleCap: 1500000 }) }));
+    const vp = await openApp(v.ctx);
+    check(await vp.page.locator("#volumes-switch").isVisible() && !(await vp.page.locator("#volumes").isChecked()), "volumes switch shown when enabled in config, and unticked");
+    check((await vp.page.locator("#volumes-switch").innerText()).includes("automated estimates"), "volumes caption says automated estimates");
+    await loadFile(vp.page); await sleep(1500);
+    await hoverExpect(vp.page, 3, "Left cerebral cortex");
+    check(!/cm\u00b3/.test(await vp.page.locator("#tip").innerText()), "no volume in the tooltip while the switch is off");
+    await vp.page.check("#volumes");
+    await hoverExpect(vp.page, 42, "Right cerebral cortex");
+    check(/cm\u00b3 \(automated estimate\)/.test(await vp.page.locator("#tip").innerText()), "volume shown with the automated-estimate caption once switched on");
+    await v.ctx.close(); rmSync(v.profile, { recursive: true, force: true });
+    await t.ctx.close(); rmSync(t.profile, { recursive: true, force: true });
+
+    // ===== 3. a wrong file gives a plain message
+    const w = await newContext();
+    const wp = await openApp(w.ctx);
+    writeFileSync(join(art, "not-a-brain.nii"), Buffer.alloc(500));
+    await wp.page.setInputFiles("#file", join(art, "not-a-brain.nii"));
+    await wp.page.waitForFunction(() => window.__be.error, null, { timeout: 30000 });
+    check(/Could not use this file/.test(await wp.page.locator("#status").innerText()), "wrong file: plain-English message");
+    await w.ctx.close(); rmSync(w.profile, { recursive: true, force: true });
+  } else {
+    // ===== throttled run: 4x CPU on the page (CDP) with the whole test process limited to 4 logical processors
+    const { ctx, profile } = await newContext();
+    const { page } = await openApp(ctx);
+    const cdp = await ctx.newCDPSession(page);
+    await cdp.send("Emulation.setCPUThrottlingRate", { rate: 4 });
+    const st = await loadFile(page);
+    check(!st.error, "throttled: file opened");
+    console.log("   throttled timings " + JSON.stringify(st.timings) + ", logical processors visible " + os.cpus().length);
+    check(st.timings.total_ms <= 60000, `throttled 4x: file chosen to first full frame ${(st.timings.total_ms / 1000).toFixed(1)} s <= 60 s`);
+    results.timings_throttled_ms = st.timings;
+    results.throttle = { cdp_rate: 4, four_core_affinity: process.env.D2B_FOUR_CORE === "1", note: "CDP throttles the page's main thread; the meshing worker is limited by the 4-processor affinity mask only." };
+    await ctx.close(); rmSync(profile, { recursive: true, force: true });
+  }
+} catch (e) {
+  console.log("FAIL " + e.stack);
+  failures++;
+} finally {
+  server.close();
+}
+writeFileSync(join(art, THROTTLE ? "e2e-results-throttled.json" : "e2e-results.json"), JSON.stringify(results, null, 1));
+console.log(failures ? failures + " FAILED" : "ALL PASSED");
+process.exit(failures ? 1 : 0);

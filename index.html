@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Explorer</title>
+<link rel="stylesheet" href="vendor/frosting/dist/frosting.css">
+<link rel="stylesheet" href="vendor/fontdant/dist/fontdant.css">
+<link rel="stylesheet" href="vendor/fontdant/dist/fontdant-fonts.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="fd-heading-md">Brain Explorer</h1>
+  <label class="btn fd-ui--button" for="file">Open labels.nii.gz</label>
+  <input id="file" type="file" accept=".nii,.gz,.nii.gz" class="visually-hidden">
+  <button id="export" class="btn fd-ui--button" disabled>Download print-ready brain</button>
+  <span id="status" class="fd-ui" role="status">Choose your labels file, or drop it on the picture.</span>
+  <progress id="progress" max="1" value="0" hidden></progress>
+</header>
+<div class="body">
+  <aside class="side" aria-label="Show or hide parts">
+    <h2 class="fd-heading-sm">Show</h2>
+    <div id="toggles"></div>
+    <div id="volumes-switch" hidden>
+      <label class="fd-ui"><input type="checkbox" id="volumes"> Show region volumes</label>
+      <p class="fd-caption">Volumes are automated estimates, not measurements.</p>
+    </div>
+    <p class="fd-caption" id="hint">Point at a part of the brain, or tap it, to see its name.</p>
+    <p class="fd-caption" id="odd-shapes">Odd shapes usually mean the software struggled with your scan, not that something is wrong. If you are worried about your health, talk to your doctor.</p>
+  </aside>
+  <main class="stage">
+    <canvas id="view" aria-label="3D brain. Drag to turn, scroll or pinch to zoom."></canvas>
+    <div id="drop" class="drop fd-body">Drop labels.nii.gz here</div>
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+  </main>
+</div>
+<footer class="foot"><p id="disclaimer" class="fd-caption">For education and display only. Not a medical device. Not for diagnosis or treatment.</p></footer>
+<script src="app.js"></script>
+</body>
+</html>

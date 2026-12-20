@@ -1,0 +1,45 @@
+{
+ "timings_unthrottled_ms": {
+  "read_ms": 56.09999996423721,
+  "mesh_ms": 4107.5,
+  "total_ms": 4217.5,
+  "workers": 4
+ },
+ "display_triangles": 1427112,
+ "memory": {
+  "peak_page_js_heap_bytes": 13708392,
+  "peak_all_browser_processes_working_set_bytes": 1896456192
+ },
+ "requests_seen": 14,
+ "stl": {
+  "watertight": true,
+  "winding_consistent": true,
+  "bodies": 1,
+  "degenerate_faces": 0,
+  "triangles": 1500000,
+  "volume_mm3": 1153638.2228778917,
+  "stl_bounds_min": [
+   -74.42587280273438,
+   -80.76697540283203,
+   -75.08897399902344
+  ],
+  "stl_bounds_max": [
+   61.35813903808594,
+   90.09538269042969,
+   62.771636962890625
+  ],
+  "label_extent_min_centres": [
+   -73.92587280273438,
+   -80.39767456054688,
+   -74.72836303710938
+  ],
+  "label_extent_max_centres": [
+   61.074127197265625,
+   89.60232543945312,
+   62.271636962890625
+  ],
+  "max_bbox_diff_mm_vs_centres": 0.5,
+  "max_bbox_diff_mm_vs_outer_edge": 0.2159881591796875,
+  "label_voxel_volume_mm3": 1147337
+ }
+}

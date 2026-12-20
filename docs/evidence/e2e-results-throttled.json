@@ -1,0 +1,13 @@
+{
+ "timings_throttled_ms": {
+  "read_ms": 46.40000003576279,
+  "mesh_ms": 6819.199999988079,
+  "total_ms": 7079.100000023842,
+  "workers": 4
+ },
+ "throttle": {
+  "cdp_rate": 4,
+  "four_core_affinity": true,
+  "note": "CDP throttles the page's main thread; the meshing worker is limited by the 4-processor affinity mask only."
+ }
+}

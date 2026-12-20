@@ -252,6 +252,22 @@ export function labelVolumes(vol) {
   return out;
 }
 
+// Indices sorted by el[] ascending. el holds non-negative floats, whose bit patterns sort like
+// the numbers, so a three-pass radix sort on those bits is exact and much faster than a comparator.
+function sortByLength(items, el) {
+  const n = items.length;
+  const keys = new Uint32Array(new Float32Array(Array.from(items, (i) => el[i])).buffer);
+  let a = items, b = new Uint32Array(n), ka = keys, kb = new Uint32Array(n);
+  for (const shift of [0, 11, 22]) {
+    const count = new Uint32Array(2049);
+    for (let i = 0; i < n; i++) count[((ka[i] >>> shift) & 2047) + 1]++;
+    for (let i = 0; i < 2048; i++) count[i + 1] += count[i];
+    for (let i = 0; i < n; i++) { const d = count[(ka[i] >>> shift) & 2047]++; b[d] = a[i]; kb[d] = ka[i]; }
+    [a, b] = [b, a]; [ka, kb] = [kb, ka];
+  }
+  return a;
+}
+
 // Triangle-count cap that keeps the surface closed and in one piece. Rounds of independent
 // shortest-edge collapses; a collapse is allowed only when it passes the link condition (the two
 // ends share exactly the two opposite corners) and flips no neighbouring triangle.
@@ -275,15 +291,21 @@ export function decimate(geo, maxTris) {
     const vf = new Uint32Array(idx.length);
     for (let f = 0; f < F; f++) for (let k = 0; k < 3; k++) vf[fill[idx[3 * f + k]]++] = f;
     // each undirected edge once: from the face whose directed edge runs low -> high
-    const eu = [], ev = [], el = [];
+    const eu = new Uint32Array(F * 3), ev = new Uint32Array(F * 3), el = new Float32Array(F * 3);
+    let ne = 0;
     for (let f = 0; f < F; f++) for (let k = 0; k < 3; k++) {
       const u = idx[3 * f + k], v = idx[3 * f + (k + 1) % 3];
       if (u < v) {
         const dx = pos[3 * u] - pos[3 * v], dy = pos[3 * u + 1] - pos[3 * v + 1], dz = pos[3 * u + 2] - pos[3 * v + 2];
-        eu.push(u); ev.push(v); el.push(dx * dx + dy * dy + dz * dz);
+        eu[ne] = u; ev[ne] = v; el[ne] = dx * dx + dy * dy + dz * dz; ne++;
       }
     }
-    const order = Uint32Array.from({ length: el.length }, (_, i) => i).sort((a, b) => el[a] - el[b]);
+    // only the shortest edges are candidates (locking lets roughly one in four through)
+    const want = Math.min(ne, Math.max(1000, 8 * need));
+    const thr = want >= ne ? Infinity : Float32Array.from(el.subarray(0, ne)).sort()[want];
+    const cand = [];
+    for (let e = 0; e < ne; e++) if (el[e] <= thr) cand.push(e);
+    const order = sortByLength(Uint32Array.from(cand), el);
     const locked = new Uint8Array(nv);
     const map = new Uint32Array(nv).map((_, i) => i);
     let removed = 0;

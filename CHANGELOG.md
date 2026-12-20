@@ -1,0 +1,11 @@
+# Changelog
+
+For education and display only. Not a medical device. Not for diagnosis or treatment.
+
+## 0.1.0 (unreleased, local build)
+- Open `labels.nii.gz` in the browser, mesh 31 regions in a Web Worker with a progress bar.
+- Hover or tap a region for its plain-English name and one-line description (cited source).
+- Show or hide parts: cortex, cerebral white matter, deep structures, cerebellum, brainstem, ventricles.
+- Download one print-ready, watertight brain as `brain-print.stl` (binary, at most 1.5 million triangles).
+- Smoothing is a pass-through placeholder until the shared smoother core is tagged.
+- Region volumes exist behind a switch in `config.json`, off by default.
