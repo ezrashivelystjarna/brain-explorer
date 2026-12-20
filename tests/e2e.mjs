@@ -216,12 +216,14 @@ try {
 
     // ===== 2b. volumes switch: hidden by default, and when enabled in config it is unticked and captioned
     check(await tp.page.locator("#volumes-switch").isHidden(), "volumes switch is hidden by default");
+    check(await tp.page.locator("#export-halves").isHidden(), "two-halves button is not shown while twoHalves is false (file loaded)");
     const v = await newContext();
     await v.ctx.route("**/config.json", (r) => r.fulfill({ contentType: "application/json", body: JSON.stringify({ volumes: true, twoHalves: true, displayTriangleCap: 160000, printTriangleCap: 1500000 }) }));
     const vp = await openApp(v.ctx);
     check(await vp.page.locator("#volumes-switch").isVisible() && !(await vp.page.locator("#volumes").isChecked()), "volumes switch shown when enabled in config, and unticked");
     check((await vp.page.locator("#volumes-switch").innerText()).includes("automated estimates"), "volumes caption says automated estimates");
     await loadFile(vp.page); await sleep(1500);
+    check(await vp.page.locator("#export-halves").isVisible(), "two-halves button is shown when twoHalves is true (file loaded)");
     await hoverExpect(vp.page, 3, "Left cerebral cortex");
     check(!/cm\u00b3/.test(await vp.page.locator("#tip").innerText()), "no volume in the tooltip while the switch is off");
     await vp.page.check("#volumes");

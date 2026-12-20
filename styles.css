@@ -18,7 +18,7 @@ h1, h2, p { margin: 0; }
 #status { color: var(--fr-text-secondary); }
 progress { width: 200px; accent-color: var(--fr-progress-fill); }
 .drop { position: absolute; inset: 24px; border: 2px dashed var(--fr-border-strong); border-radius: 12px; display: flex; align-items: center; justify-content: center; color: var(--fr-muted); pointer-events: none; }
-.drop[hidden], .tip[hidden] { display: none; }
+.drop[hidden], .tip[hidden], .btn[hidden] { display: none; }
 .stage.over .drop { border-color: var(--fr-accent); color: var(--fr-accent-text); }
 .tip { position: absolute; left: 0; top: 0; max-width: 320px; padding: 8px 12px; border-radius: 8px; background: var(--fr-tip-bg); color: var(--fr-tip-text); pointer-events: none; display: flex; flex-direction: column; gap: 4px; }
 .tip .src { opacity: 0.8; }
