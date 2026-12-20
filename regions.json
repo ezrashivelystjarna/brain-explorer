@@ -1,0 +1,261 @@
+{
+ "_about": "Plain-English names and one-line descriptions for each meshed region, written once, each with a cited source. Edit descriptions here only; the page reads this file. Tone is neutral and educational (Ezra decides the final tone). Sources are public reference pages and still need the independent claim check and a link check.",
+ "claim_check": {
+  "status": "not done",
+  "note": "Must be done by someone other than the author of the descriptions."
+ },
+ "structures": [
+  {
+   "key": "cerebral-white-matter",
+   "name": "cerebral white matter",
+   "description": "Bundles of nerve fibres under the cortex that carry signals between different parts of the brain.",
+   "ids": [
+    2,
+    41
+   ],
+   "toggle": "white-matter",
+   "source": {
+    "title": "White matter",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/white-matter"
+   }
+  },
+  {
+   "key": "cerebral-cortex",
+   "name": "cerebral cortex",
+   "description": "The wrinkled outer layer of the brain, involved in thinking, language, planning movement and the senses.",
+   "ids": [
+    3,
+    42
+   ],
+   "toggle": "cortex",
+   "source": {
+    "title": "Cerebral cortex",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/cerebral-cortex"
+   }
+  },
+  {
+   "key": "lateral-ventricle",
+   "name": "lateral ventricle",
+   "description": "A fluid-filled space deep inside each half of the brain; the fluid cushions and nourishes the brain.",
+   "ids": [
+    4,
+    43
+   ],
+   "toggle": "ventricles",
+   "source": {
+    "title": "Ventricle (brain)",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/ventricle-brain"
+   }
+  },
+  {
+   "key": "inferior-lateral-ventricle",
+   "name": "inferior lateral ventricle",
+   "description": "The lower arm of the lateral ventricle, a small fluid-filled space that curves into the temporal lobe.",
+   "ids": [
+    5,
+    44
+   ],
+   "toggle": "ventricles",
+   "source": {
+    "title": "Ventricle (brain)",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/ventricle-brain"
+   }
+  },
+  {
+   "key": "cerebellum-white-matter",
+   "name": "cerebellum white matter",
+   "description": "Nerve fibres inside the cerebellum that connect it with the rest of the brain.",
+   "ids": [
+    7,
+    46
+   ],
+   "toggle": "cerebellum",
+   "source": {
+    "title": "Cerebellum",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/cerebellum"
+   }
+  },
+  {
+   "key": "cerebellum-cortex",
+   "name": "cerebellum cortex",
+   "description": "The tightly folded outer layer of the cerebellum, which helps with balance and smooth, coordinated movement.",
+   "ids": [
+    8,
+    47
+   ],
+   "toggle": "cerebellum",
+   "source": {
+    "title": "Cerebellum",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/cerebellum"
+   }
+  },
+  {
+   "key": "thalamus",
+   "name": "thalamus",
+   "description": "A relay station deep in the brain that passes sensory signals on to the cortex.",
+   "ids": [
+    10,
+    49
+   ],
+   "toggle": "deep",
+   "source": {
+    "title": "Thalamus",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/thalamus"
+   }
+  },
+  {
+   "key": "caudate",
+   "name": "caudate",
+   "description": "A curved structure deep in the brain that helps with controlling movement and with learning.",
+   "ids": [
+    11,
+    50
+   ],
+   "toggle": "deep",
+   "source": {
+    "title": "Caudate nucleus",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/caudate-nucleus"
+   }
+  },
+  {
+   "key": "putamen",
+   "name": "putamen",
+   "description": "A rounded structure deep in the brain that helps with controlling movement and learning habits.",
+   "ids": [
+    12,
+    51
+   ],
+   "toggle": "deep",
+   "source": {
+    "title": "Putamen",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/putamen"
+   }
+  },
+  {
+   "key": "pallidum",
+   "name": "pallidum",
+   "description": "A structure deep in the brain (the globus pallidus) that helps regulate voluntary movement.",
+   "ids": [
+    13,
+    52
+   ],
+   "toggle": "deep",
+   "source": {
+    "title": "Globus pallidus",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/globus-pallidus"
+   }
+  },
+  {
+   "key": "hippocampus",
+   "name": "hippocampus",
+   "description": "A seahorse-shaped structure that helps form new memories and find your way around.",
+   "ids": [
+    17,
+    53
+   ],
+   "toggle": "deep",
+   "source": {
+    "title": "Hippocampus",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/hippocampus-brain-region"
+   }
+  },
+  {
+   "key": "amygdala",
+   "name": "amygdala",
+   "description": "An almond-shaped cluster of cells that takes part in emotions, especially fear and emotional memory.",
+   "ids": [
+    18,
+    54
+   ],
+   "toggle": "deep",
+   "source": {
+    "title": "Amygdala",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/amygdala"
+   }
+  },
+  {
+   "key": "nucleus-accumbens",
+   "name": "nucleus accumbens",
+   "description": "A small area deep in the brain involved in reward and motivation.",
+   "ids": [
+    26,
+    58
+   ],
+   "toggle": "deep",
+   "source": {
+    "title": "Brain Basics: Know Your Brain",
+    "publisher": "National Institute of Neurological Disorders and Stroke (NIH)",
+    "url": "https://www.ninds.nih.gov/health-information/public-education/brain-basics/brain-basics-know-your-brain"
+   }
+  },
+  {
+   "key": "ventral-diencephalon",
+   "name": "ventral diencephalon",
+   "description": "A region just below the thalamus, including the hypothalamus, that helps regulate hormones, body temperature and sleep.",
+   "ids": [
+    28,
+    60
+   ],
+   "toggle": "deep",
+   "source": {
+    "title": "Hypothalamus",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/hypothalamus"
+   }
+  },
+  {
+   "key": "third-ventricle",
+   "name": "third ventricle",
+   "description": "A narrow fluid-filled space in the middle of the brain, between the two halves of the thalamus.",
+   "ids": [
+    14
+   ],
+   "toggle": "ventricles",
+   "source": {
+    "title": "Ventricle (brain)",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/ventricle-brain"
+   }
+  },
+  {
+   "key": "fourth-ventricle",
+   "name": "fourth ventricle",
+   "description": "A small fluid-filled space between the brainstem and the cerebellum.",
+   "ids": [
+    15
+   ],
+   "toggle": "ventricles",
+   "source": {
+    "title": "Ventricle (brain)",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/ventricle-brain"
+   }
+  },
+  {
+   "key": "brainstem",
+   "name": "brainstem",
+   "description": "The stalk that joins the brain to the spinal cord; it carries signals up and down and helps control breathing and heart rate.",
+   "ids": [
+    16
+   ],
+   "toggle": "brainstem",
+   "source": {
+    "title": "Brainstem",
+    "publisher": "Encyclopaedia Britannica",
+    "url": "https://www.britannica.com/science/brainstem"
+   }
+  }
+ ]
+}
