@@ -38,3 +38,7 @@ Apache-2.0, see `LICENSE`, `NOTICE` and `LEGAL.md`.
 ![Cortex and white matter hidden](docs/explorer-inside.webp)
 
 Test evidence from the build run is in `docs/evidence/`.
+
+## Setting the look (private, not deployed)
+
+The public page has no settings button. Its look is the committed `look.css` (Fournee colours and type), loaded after the Fournee base styles; an empty file means the Fournee defaults. To change it, double-click `_for-ezra/set-look.cmd`: it starts a local-only server (`scripts/admin-server.mjs`, 127.0.0.1:4781) and opens `admin/index.html`, which holds Fournee's four-step panel in a right-hand drawer with the real explorer behind it. Publish writes `look.css` and `look.json` into the repo; `build.mjs` then copies only the font files that `look.css` uses into `dist/`. `admin/` is never copied to `dist/` (a test checks). `node scripts/vendor-panel.mjs` re-copies the panel and font library from Fournee and records the commit in `vendor/FOURNEE-VERSION.txt`.

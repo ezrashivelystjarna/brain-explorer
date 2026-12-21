@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Brain Explorer: set the look (private)</title>
+<link rel="stylesheet" href="/vendor/frosting/dist/frosting.css">
+<link rel="stylesheet" href="/vendor/fontdant/dist/fontdant.css">
+<link rel="stylesheet" href="/vendor/fontdant/dist/fontdant-fonts.css">
+<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/look.css" id="look-css">
+<link rel="stylesheet" href="/admin/admin.css">
+</head>
+<body>
+<header class="bar">
+  <h1 class="fd-heading-md">Brain Explorer</h1>
+  <label class="btn fd-ui--button" for="file">Open labels.nii.gz</label>
+  <input id="file" type="file" accept=".nii,.gz,.nii.gz" class="visually-hidden">
+  <button id="export" class="btn fd-ui--button" disabled>Download print-ready brain</button>
+  <button id="export-halves" class="btn fd-ui--button" hidden disabled>Download two halves (zip)</button>
+  <button id="fournee-btn" class="icon-btn" type="button" title="Fournee settings" aria-label="Fournee settings" aria-controls="drawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" transform="rotate(-14 12 12)" d="M5.5 10.6C3.4 10.4 2.6 8 3.7 6.2 5 4.1 8.3 3 12 3s7 1.1 8.3 3.2c1.1 1.8.3 4.2-1.8 4.4v8.9a1.5 1.5 0 0 1-1.5 1.5H7a1.5 1.5 0 0 1-1.5-1.5z"/></svg></button>
+  <span id="status" class="fd-ui" role="status">Choose your labels file, or drop it on the picture.</span>
+  <progress id="progress" max="1" value="0" hidden></progress>
+</header>
+<div class="body">
+  <aside class="side" aria-label="Show or hide parts">
+    <h2 class="fd-heading-sm">Show</h2>
+    <div id="toggles"></div>
+    <div id="volumes-switch" hidden>
+      <label class="fd-ui"><input type="checkbox" id="volumes"> Show region volumes</label>
+      <p class="fd-caption">Volumes are automated estimates, not measurements.</p>
+    </div>
+    <p class="fd-caption" id="hint">Point at a part of the brain, or tap it, to see its name.</p>
+    <p class="fd-caption" id="odd-shapes">Odd shapes usually mean the software struggled with your scan, not that something is wrong. If you are worried about your health, talk to your doctor.</p>
+  </aside>
+  <main class="stage">
+    <canvas id="view" aria-label="3D brain. Drag to turn, scroll or pinch to zoom."></canvas>
+    <div id="drop" class="drop fd-body">Drop labels.nii.gz here</div>
+    <div id="tip" class="tip" role="tooltip" hidden></div>
+  </main>
+</div>
+<footer class="foot"><p id="disclaimer" class="fd-caption">For education and display only. Not a medical device. Not for diagnosis or treatment.</p></footer>
+<div id="scrim" class="drawer-scrim" hidden>
+  <aside id="drawer" class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" tabindex="-1">
+    <div id="drawer-edge" class="drawer-edge" role="separator" aria-orientation="vertical" aria-label="Drag to resize the settings panel. Double-click to reset." tabindex="0" title="Drag to resize, double-click to reset"></div>
+    <header class="drawer-head"><h2 id="drawer-title" class="fd-heading-md">Fournee settings</h2><button id="drawer-close" class="icon-btn" type="button" aria-label="Close without publishing" title="Close without publishing">&times;</button></header>
+    <div class="drawer-body">
+      <section><h3 class="fd-heading-sm">Look</h3><p id="panel-error" class="fd-ui" role="alert" hidden></p><div id="panel"></div></section>
+    </div>
+  </aside>
+</div>
+<script src="/app.js"></script>
+<script src="/admin/admin.js"></script>
+</body>
+</html>

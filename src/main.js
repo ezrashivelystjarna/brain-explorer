@@ -11,9 +11,10 @@ const now = () => performance.now();
 const state = { ready: false, error: null, timings: {}, regionsLoaded: 0, triangles: 0, stl: null };
 window.__be = state;
 
+// One Frosting "tag" role per part (the role set for telling categories apart), so the brain follows the published look.
 const GROUP_TOKEN = {
-  cortex: "--fr-series-1", "white-matter": "--fr-tag-6", deep: "--fr-series-2",
-  cerebellum: "--fr-series-4", brainstem: "--fr-series-3", ventricles: "--fr-tag-4",
+  cortex: "--fr-tag-1", deep: "--fr-tag-2", cerebellum: "--fr-tag-3",
+  ventricles: "--fr-tag-4", brainstem: "--fr-tag-5", "white-matter": "--fr-tag-6",
 };
 
 let config = { volumes: false, twoHalves: false, displayTriangleCap: 250000, printTriangleCap: 1500000 };
@@ -55,11 +56,22 @@ function drawNow() {
 controls.addEventListener("change", () => { pickDirty = true; draw(); });
 window.addEventListener("resize", resize);
 
-const lightC = new THREE.Color(token("--fr-bg"));
-scene.add(new THREE.HemisphereLight(lightC, new THREE.Color(token("--fr-muted")), 1.6));
-const key = new THREE.DirectionalLight(lightC, 2.2);
+const hemi = new THREE.HemisphereLight(0xffffff, 0xffffff, 1.6);
+const key = new THREE.DirectionalLight(0xffffff, 2.2);
 key.position.set(1, 2, 3);
-scene.add(key);
+scene.add(hemi, key);
+// Paint everything that takes its colour from Frosting roles; called at start and whenever the look changes.
+function repaintLook() {
+  const light = new THREE.Color(token("--fr-bg"));
+  hemi.color.copy(light); hemi.groundColor.set(token("--fr-muted")); key.color.copy(light);
+  for (const { mesh, region } of meshes.values()) { mesh.material.color.copy(regionColor(region)); mesh.material.emissive.set(token("--fr-accent")); }
+  for (const sw of document.querySelectorAll("#toggles .swatch")) sw.style.setProperty("--sw", "#" + new THREE.Color(token(GROUP_TOKEN[sw.dataset.group])).getHexString());
+  draw();
+}
+// The private look page changes the look on <html> while you try things; follow it.
+new MutationObserver(repaintLook).observe(document.documentElement, { attributes: true, attributeFilter: ["style", "data-theme", "data-fd-mode"] });
+window.addEventListener("look-changed", repaintLook);
+repaintLook();
 
 function regionColor(region) {
   const c = new THREE.Color(token(GROUP_TOKEN[region.toggle]));
@@ -147,7 +159,7 @@ function buildToggles() {
     const cb = document.createElement("input");
     cb.type = "checkbox"; cb.checked = true; cb.dataset.group = g.key;
     cb.addEventListener("change", () => { cb.checked ? hidden.delete(g.key) : hidden.add(g.key); applyVisibility(); });
-    const sw = document.createElement("span"); sw.className = "swatch";
+    const sw = document.createElement("span"); sw.className = "swatch"; sw.dataset.group = g.key;
     sw.style.setProperty("--sw", "#" + new THREE.Color(token(GROUP_TOKEN[g.key])).getHexString());
     label.append(cb, sw, document.createTextNode(g.label));
     box.append(label);

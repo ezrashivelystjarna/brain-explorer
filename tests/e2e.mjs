@@ -10,6 +10,8 @@ import { mkdirSync, writeFileSync, readFileSync, existsSync, mkdtempSync, rmSync
 import { dirname, join, resolve, extname } from "node:path";
 import { fileURLToPath } from "node:url";
 import os from "node:os";
+import { copyFileSync } from "node:fs";
+import { createAdminServer } from "../scripts/admin-server.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const root = resolve(here, "..");
@@ -246,6 +248,81 @@ try {
     check(hv.total_triangles <= 1500000, "halves together <= 1.5 M triangles (" + hv.total_triangles + ")");
     await v.ctx.close(); rmSync(v.profile, { recursive: true, force: true });
     await t.ctx.close(); rmSync(t.profile, { recursive: true, force: true });
+
+    // ===== 2d. the public page: no settings button, paints look.css
+    const pub = await newContext();
+    const pubp = await openApp(pub.ctx);
+    check(await pubp.page.locator('[title="Fournee settings"], [aria-label="Fournee settings"], #fournee-btn').count() === 0, "public page has no Fournee settings button");
+    check(await pubp.page.evaluate(() => !document.querySelector('script[src*="admin"], script[src*="steps"], link[href*="panel"]')), "public page loads no panel or admin script");
+    check(pubp.requests.some((u) => u === ORIGIN + "/look.css"), "public page requests look.css");
+    await pub.ctx.close(); rmSync(pub.profile, { recursive: true, force: true });
+    const lk = await newContext();
+    await lk.ctx.route("**/look.css", (r) => r.fulfill({ contentType: "text/css", body: ":root:root:root { --fr-bg: #123456; --fr-tag-1: #ff0000; }" }));
+    const lkp = await openApp(lk.ctx);
+    check(await lkp.page.evaluate(() => getComputedStyle(document.body).backgroundColor) === "rgb(18, 52, 86)", "public page paints the look from look.css");
+    check(await lkp.page.evaluate(() => getComputedStyle(document.querySelector('#toggles .swatch')).getPropertyValue("--sw").trim()) === "#ff0000", "region swatch follows the look's Frosting tag role");
+    await lk.ctx.close(); rmSync(lk.profile, { recursive: true, force: true });
+
+    // ===== 2e. the private look page (admin), against the local admin server and a scratch copy of the look files
+    const lookDir = mkdtempSync(join(os.tmpdir(), "be-look-"));
+    copyFileSync(join(root, "look.css"), join(lookDir, "look.css")); copyFileSync(join(root, "look.json"), join(lookDir, "look.json"));
+    const adminSrv = createAdminServer({ lookDir });
+    await new Promise((r) => adminSrv.listen(0, "127.0.0.1", r));
+    const AO = "http://127.0.0.1:" + adminSrv.address().port;
+    const am = await newContext();
+    const ap = await am.ctx.newPage();
+    const areqs = [], aprob = [];
+    ap.on("request", (r) => areqs.push(r.url())); ap.on("pageerror", (e) => aprob.push(String(e)));
+    await ap.goto(AO + "/admin/index.html");
+    await ap.waitForFunction(() => window.__lookReady && window.__be && window.__be.initDone, null, { timeout: 30000 });
+    const css = (n) => ap.evaluate((x) => getComputedStyle(document.documentElement).getPropertyValue(x).trim(), n);
+    check(!areqs.some((u) => /\/admin\/panel\//.test(u)), "panel is not loaded until the drawer opens");
+    check(await ap.locator("#scrim").isHidden(), "drawer starts closed");
+    await ap.click("#fournee-btn");
+    check(await ap.locator("#drawer").isVisible() && (await ap.locator("#drawer-title").innerText()) === "Fournee settings", "the Fournee button opens the drawer");
+    await ap.waitForFunction(() => window.__steps, null, { timeout: 30000 });
+    const tabs = (await ap.locator(".mise-shell__tab").allInnerTexts()).map((t) => t.replace(/\s+/g, " ").trim());
+    check(["1 Frosting", "2 Fontdant", "3 Spec", "4 Expo"].every((t, i) => tabs[i] && tabs[i].startsWith(t)), "the four steps are present: " + tabs.map((t) => t.slice(0, 12)).join(" | "));
+    const dw = await ap.evaluate(() => document.getElementById("drawer").getBoundingClientRect().width);
+    check(dw === 840, "drawer opens 840px wide (" + dw + ")");
+    const bgBefore = await css("--fr-bg");
+    await ap.locator(".fr-pal__card", { hasText: "Violet Night" }).first().click();
+    await sleep(400);
+    const bgLive = await css("--fr-bg");
+    check(bgLive !== bgBefore && bgLive === "#0F1115", "a live colour change shows on the page (" + bgBefore + " -> " + bgLive + ")");
+    // the brain behind follows the look
+    await ap.setInputFiles("#file", FIXTURE);
+    await ap.waitForFunction(() => window.__be.ready || window.__be.error, null, { timeout: 300000, polling: 250 });
+    const sw0 = await ap.evaluate(() => getComputedStyle(document.querySelector("#toggles .swatch")).getPropertyValue("--sw").trim());
+    await sleep(3000);
+    await ap.screenshot({ path: join(art, "admin-look-drawer.png") });
+    // close without Publish: the published look comes back
+    await ap.click("#drawer-close");
+    await sleep(300);
+    check(await css("--fr-bg") === bgBefore && !(await ap.evaluate(() => document.documentElement.getAttribute("style"))), "closing without Publish puts the published look back");
+    const sw1 = await ap.evaluate(() => getComputedStyle(document.querySelector("#toggles .swatch")).getPropertyValue("--sw").trim());
+    check(sw0 !== "" && sw1 !== "" && /^#[0-9a-f]{6}$/.test(sw1), "region swatches repaint with the look (" + sw0 + " -> " + sw1 + ")");
+    check(readFileSync(join(lookDir, "look.css"), "utf8") === readFileSync(join(root, "look.css"), "utf8"), "nothing was written to look.css without Publish");
+    // reopen, change, Publish
+    await ap.click("#fournee-btn");
+    await ap.waitForFunction(() => window.__steps, null, { timeout: 30000 });
+    await ap.locator(".fr-pal__card", { hasText: "Violet Night" }).first().click();
+    await ap.locator(".mise-shell__tab", { hasText: "Expo" }).click();
+    await ap.locator("#panel button", { hasText: /^Publish/ }).first().click();
+    await ap.waitForFunction(() => window.__lookPublished === 1, null, { timeout: 15000 });
+    const written = readFileSync(join(lookDir, "look.css"), "utf8");
+    check(/--fr-bg: #0F1115/.test(written) && /look-fonts\//.test(written), "Publish writes look.css (colours and font files)");
+    check(JSON.parse(readFileSync(join(lookDir, "look.json"), "utf8")).theme !== undefined, "Publish writes look.json");
+    await ap.reload();
+    await ap.waitForFunction(() => window.__lookReady);
+    check(await css("--fr-bg") === "#0F1115" && !(await ap.evaluate(() => document.documentElement.getAttribute("style"))), "the published look persists across a reload");
+    await ap.click("#fournee-btn");
+    await ap.waitForFunction(() => window.__steps, null, { timeout: 30000 });
+    const offAdmin = areqs.filter((u) => !(u.startsWith(AO + "/") || u.startsWith("blob:") || u.startsWith("data:")));
+    check(offAdmin.length === 0, `no off-origin requests with the panel open (${areqs.length} seen, ${offAdmin.length} outside)`);
+    check(aprob.length === 0, "no page errors on the look page" + (aprob.length ? ": " + aprob[0] : ""));
+    await am.ctx.close(); rmSync(am.profile, { recursive: true, force: true }); adminSrv.close();
+    rmSync(lookDir, { recursive: true, force: true });
 
     // ===== 3. a wrong file gives a plain message
     const w = await newContext();
