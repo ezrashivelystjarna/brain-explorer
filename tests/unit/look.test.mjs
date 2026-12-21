@@ -23,13 +23,18 @@ test("the public page has no settings button and no panel script", () => {
   assert.doesNotMatch(read("dist/app.js"), /Fournee settings|KitchenSteps/);
 });
 
-test("look.css ships, and only the fonts the look uses (plus the two defaults)", () => {
+test("look.css ships with the whole font library, so a look saved online can use any face", () => {
   assert.ok(existsSync(join(root, "dist", "look.css")));
   const css = read("dist/look.css");
   const used = [...css.matchAll(/url\(["']?look-fonts\/([^/"')]+)\/([^"')]+)["']?\)/g)];
   for (const [, fam, file] of used) assert.ok(existsSync(join(root, "dist", "look-fonts", fam, file)), fam + "/" + file);
-  const shipped = existsSync(join(root, "dist", "look-fonts")) ? readdirSync(join(root, "dist", "look-fonts")) : [];
-  assert.deepEqual(shipped.sort(), [...new Set(used.map((m) => m[1]))].sort());
+  const library = readdirSync(join(root, "admin", "fonts"), { withFileTypes: true }).filter((d) => d.isDirectory()).map((d) => d.name);
+  assert.ok(library.length > 2);
+  for (const fam of library) {
+    assert.ok(existsSync(join(root, "dist", "look-fonts", fam)), fam);
+    assert.ok(existsSync(join(root, "dist", "look-fonts", fam, "LICENSE.txt")), fam + " licence");
+  }
+  assert.deepEqual(readdirSync(join(root, "dist")).filter((f) => /^(functions|edge|wrangler\.toml)$/.test(f)), [], "no function code in dist");
 });
 
 test("region colours come from Frosting tag roles only", () => {

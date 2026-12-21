@@ -21,14 +21,11 @@ cpSync(join(here, "vendor"), join(dist, "vendor"), { recursive: true });
 const lookFile = join(here, "look.css");
 const look = existsSync(lookFile) ? readFileSync(lookFile, "utf8") : "";
 writeFileSync(join(dist, "look.css"), look);
-// Only the font files the published look names (look-fonts/<family>/<file>) are copied, with each family's licence.
-const seen = new Set();
+// The whole font library (admin/fonts, about 7 MB, each family with its licence) goes to dist/look-fonts: a look saved later
+// in the tools admin may use any face, and the page must be able to load it without a new build.
+cpSync(join(here, "admin", "fonts"), join(dist, "look-fonts"), { recursive: true });
 for (const [, fam, file] of look.matchAll(/url\(["']?look-fonts\/([a-z0-9-]+)\/([A-Za-z0-9._-]+)["']?\)/g)) {
-  const from = join(here, "admin", "fonts", fam);
-  if (!existsSync(join(from, file))) throw new Error("look.css names a font that is not in the library: " + fam + "/" + file);
-  mkdirSync(join(dist, "look-fonts", fam), { recursive: true });
-  cpSync(join(from, file), join(dist, "look-fonts", fam, file));
-  if (!seen.has(fam)) { seen.add(fam); for (const lic of ["LICENSE.txt", "source.json"]) if (existsSync(join(from, lic))) cpSync(join(from, lic), join(dist, "look-fonts", fam, lic)); }
+  if (!existsSync(join(dist, "look-fonts", fam, file))) throw new Error("look.css names a font that is not in the library: " + fam + "/" + file);
 }
 writeFileSync(join(dist, "version.txt"), JSON.parse(readFileSync(join(here, "package.json"), "utf8")).version + "\n");
 console.log("built dist/");

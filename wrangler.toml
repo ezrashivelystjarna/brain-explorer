@@ -1,0 +1,11 @@
+# Cloudflare Pages project brain-explorer. Build: npm run build (makes dist/). Deploy from this folder, so wrangler finds
+# functions/ (it serves /look.css and /look.json from the tools admin's store, falling back to the static files):
+#   npx wrangler pages deploy dist --project-name brain-explorer --branch main
+name = "brain-explorer"
+pages_build_output_dir = "dist"
+compatibility_date = "2026-04-01"
+
+# tools-look: the looks saved in the private tools admin (keys brain-explorer/look.css and brain-explorer/look.json)
+[[kv_namespaces]]
+binding = "LOOK"
+id = "b0be95907f5549e99b8ffcdc6084807c"
