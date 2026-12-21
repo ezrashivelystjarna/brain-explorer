@@ -38,9 +38,9 @@ test("nothing in the page points at another site", () => {
   assert.doesNotMatch(html, /<style|style="/, "inline style would break style-src 'self'");
 });
 
-test("region volumes are off by default (decision D4 open)", () => {
+test("region volumes are off by default (decision D4: off, Ezra 2026-12-20)", () => {
   assert.equal(JSON.parse(read("config.json")).volumes, false);
-  assert.equal(JSON.parse(read("config.json")).twoHalves, false, "two halves is a stretch, D7 open");
+  assert.equal(JSON.parse(read("config.json")).twoHalves, true, "two halves ships in v1 (D7 decided by Ezra 2026-12-20)");
   assert.match(read("index.html"), /id="volumes-switch" hidden/);
 });
 
