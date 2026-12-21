@@ -9,5 +9,6 @@ This product includes software developed elsewhere:
 - three.js (MIT), https://github.com/mrdoob/three.js
 - Fournee: Frosting colour tokens and Fontdant type tokens (MIT), https://github.com/fournee/fournee
 - Inter (SIL Open Font License 1.1) and JetBrains Mono (SIL Open Font License 1.1), self-hosted
+- The Fontdant font library, 63 families: 62 under the SIL Open Font License 1.1 and Permanent Marker under the Apache License 2.0 (licence text beside each family in admin/fonts/<family>/LICENSE.txt). It is used only on the private look page; the public site ships just the font files the published look uses, each with its licence in look-fonts/<family>/.
 - The meshing, STL and label-table code is adapted from the disc-to-brain project (Apache-2.0).
 See LEGAL.md for versions, links and dates.

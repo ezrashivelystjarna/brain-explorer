@@ -31,6 +31,8 @@ Checked 2026-12-20 by the build agent from package files in this repo and from k
 | Fournee Frosting colour tokens, Fontdant type tokens | MIT | `vendor/FOURNEE-VERSION.txt` (commit 6ec446e), licence `vendor/FOURNEE-LICENSE.txt` |
 | Inter (woff2) | SIL Open Font License 1.1 | `vendor/fontdant/fonts/inter/LICENSE.txt` |
 | JetBrains Mono (woff2) | SIL Open Font License 1.1 | `vendor/fontdant/fonts/jetbrains-mono/LICENSE.txt` |
+| Fontdant font library (63 families, woff2) | SIL Open Font License 1.1 for 62 families; Apache-2.0 for Permanent Marker (checked 2026-12-20) | `admin/fonts/<family>/LICENSE.txt` and `source.json`, copied unmodified from Fournee commit 6ec446e by `scripts/vendor-panel.mjs`. Kept for the private look page only. `build.mjs` copies into the deployed site only the font files `look.css` names, each with its `LICENSE.txt`, under `look-fonts/<family>/`. |
+| Fournee four-step panel (`admin/panel/`) | MIT | Same Fournee commit. Private look page only; never deployed. |
 
 Nothing loads from a CDN. `_headers` sets a strict content security policy, and a test checks that the page makes no off-origin requests.
 
