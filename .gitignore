@@ -1,5 +1,8 @@
 node_modules/
 dist/
+# ...but the public page's Fournee stylesheets live in vendor/*/dist/ and must be committed
+!vendor/frosting/dist/
+!vendor/fontdant/dist/
 tests/artifacts/
 tmp/
 .venv/

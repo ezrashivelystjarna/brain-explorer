@@ -4,8 +4,6 @@
 (function () {
   "use strict";
   var PANEL = "/admin/panel/";
-  var SCRIPTS = ["tokens.js", "readability.js", "gallery.js", "fills.js", "store.js", "panel.js", "type-tokens.js", "library.js", "fontface.js", "typecheck.js", "licence.js", "fd-gallery.js", "emit.js", "recipe.js", "fd-panel.js", "sprinkles.js", "standards.js", "pass.js", "passview.js", "shell.js", "steps.js", "apply.js"];
-  var STYLES = ["panel.css", "fd-panel.css", "shell.css", "passview.css"];
   var DEFAULT_W = 840, MIN_W = 560, KEEP = 48;
   var $ = function (id) { return document.getElementById(id); };
   var root = document.documentElement;
@@ -25,12 +23,14 @@
       document.head.appendChild(s);
     });
   }
+  // Fournee owns the file list: load-panel.js reads panel-files.json (written by scripts/vendor-panel.mjs) and loads it in
+  // order. apply.js (MiseApply, which turns the recipe into look.css) is one of Fournee's extras, so it is added after.
   function loadPanel() {
     if (!loading) {
-      loading = (function () {
-        STYLES.forEach(function (c) { var l = document.createElement("link"); l.rel = "stylesheet"; l.href = PANEL + c; document.head.appendChild(l); });
-        return SCRIPTS.reduce(function (p, js) { return p.then(function () { return addScript(PANEL + js); }); }, Promise.resolve());
-      })().catch(function (e) { loading = null; throw e; });
+      loading = addScript(PANEL + "load-panel.js")
+        .then(function () { return window.FourneePanel.load(PANEL); })
+        .then(function () { return addScript(PANEL + "apply.js"); })
+        .catch(function (e) { loading = null; throw e; });
     }
     return loading;
   }
@@ -70,6 +70,7 @@
         name: "Brain Explorer", client: "Brain Explorer",
         designColors: function () { return base; },
         handoff: true, handoffName: "Brain Explorer look",
+        updates: false, // this page makes no requests off this machine; Fournee upgrades come through its scripts/upgrade-apps.mjs
         onChange: function () { window.dispatchEvent(new Event("look-changed")); },
         onPublished: function () { publish(steps).then(function () { window.__lookPublished = (window.__lookPublished || 0) + 1; }, function (e) { var m = $("panel-error"); m.textContent = String(e.message || e); m.hidden = false; }); }
       });
@@ -111,10 +112,8 @@
   });
   edge.setAttribute("aria-valuemin", String(MIN_W));
 
-  // A press that starts inside the drawer and ends on the dimmed page must not close it.
-  var pressedInside = false;
-  $("scrim").addEventListener("pointerdown", function (e) { pressedInside = e.target !== e.currentTarget; });
-  $("scrim").addEventListener("click", function (e) { var inside = pressedInside; pressedInside = false; if (!inside && e.target === e.currentTarget) close(); });
+  // The page stays undimmed and live while the drawer is open (Fournee 1.7+): it closes with its close button or Esc only,
+  // because holding the page is how you compare and hovering it is how you point at a colour.
   document.addEventListener("keydown", function (e) { if (e.key === "Escape" && opening) close(); });
   $("fournee-btn").addEventListener("click", open);
   $("drawer-close").addEventListener("click", close);

@@ -11,6 +11,10 @@
     "test:e2e": "node build.mjs && node tests/e2e.mjs",
     "test": "node --test tests/unit/*.test.mjs && node build.mjs && node tests/e2e.mjs"
   },
+  "fournee": {
+    "update": "node scripts/vendor-panel.mjs",
+    "test": "npm test"
+  },
   "devDependencies": {
     "esbuild": "0.28.2",
     "playwright-core": "1.66.1",

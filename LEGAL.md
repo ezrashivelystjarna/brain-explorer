@@ -28,11 +28,11 @@ Checked 2026-12-20 by the build agent from package files in this repo and from k
 
 | Item | Licence | Source |
 |---|---|---|
-| Fournee Frosting colour tokens, Fontdant type tokens | MIT | `vendor/FOURNEE-VERSION.txt` (commit 6ec446e), licence `vendor/FOURNEE-LICENSE.txt` |
+| Fournee Frosting colour tokens, Fontdant type tokens | Apache-2.0 (Fournee 1.7.0 and later) | `vendor/FOURNEE-VERSION.txt` (Fournee 1.8.0, commit eb9cfcc), licence `vendor/FOURNEE-LICENSE.txt`, notice `vendor/FOURNEE-NOTICE.txt` |
 | Inter (woff2) | SIL Open Font License 1.1 | `vendor/fontdant/fonts/inter/LICENSE.txt` |
 | JetBrains Mono (woff2) | SIL Open Font License 1.1 | `vendor/fontdant/fonts/jetbrains-mono/LICENSE.txt` |
-| Fontdant font library (63 families, woff2) | SIL Open Font License 1.1 for 62 families; Apache-2.0 for Permanent Marker (checked 2026-12-20) | `admin/fonts/<family>/LICENSE.txt` and `source.json`, copied unmodified from Fournee commit 6ec446e by `scripts/vendor-panel.mjs`. Kept for the private look page only. `build.mjs` copies into the deployed site only the font files `look.css` names, each with its `LICENSE.txt`, under `look-fonts/<family>/`. |
-| Fournee four-step panel (`admin/panel/`) | MIT | Same Fournee commit. Private look page only; never deployed. |
+| Fontdant font library (63 families, woff2) | SIL Open Font License 1.1 for 62 families; Apache-2.0 for Permanent Marker (checked 2026-12-20) | `admin/fonts/<family>/LICENSE.txt` and `source.json`, copied unmodified from Fournee commit eb9cfcc by `scripts/vendor-panel.mjs`. Kept for the private look page only. `build.mjs` copies into the deployed site only the font files `look.css` names, each with its `LICENSE.txt`, under `look-fonts/<family>/`. |
+| Fournee four-step panel (`admin/panel/`) | Apache-2.0 | Same Fournee commit (`admin/panel/FOURNEE_VERSION`). Private look page only; never deployed. |
 
 Nothing loads from a CDN. `_headers` sets a strict content security policy, and a test checks that the page makes no off-origin requests.
 

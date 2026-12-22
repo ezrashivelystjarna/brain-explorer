@@ -310,7 +310,7 @@ try {
     await ap.waitForFunction(() => window.__steps, null, { timeout: 30000 });
     await ap.locator(".fr-pal__card", { hasText: "Violet Night" }).first().click();
     await ap.locator(".mise-shell__tab", { hasText: "Expo" }).click();
-    await ap.locator("#panel button", { hasText: /^Publish/ }).first().click();
+    await ap.locator("#panel [data-pub]").click(); // Expo's own Publish (the bar's Publish opens a summary first)
     await ap.waitForFunction(() => window.__lookPublished === 1, null, { timeout: 15000 });
     const written = readFileSync(join(lookDir, "look.css"), "utf8");
     check(/--fr-bg: #0F1115/.test(written) && /look-fonts\//.test(written), "Publish writes look.css (colours and font files)");
@@ -320,6 +320,13 @@ try {
     check(await css("--fr-bg") === "#0F1115" && !(await ap.evaluate(() => document.documentElement.getAttribute("style"))), "the published look persists across a reload");
     await ap.click("#fournee-btn");
     await ap.waitForFunction(() => window.__steps, null, { timeout: 30000 });
+    // Fournee 1.8: point at something on the page to see its colour role; right-click opens that role's colour popover
+    await ap.hover("#hint"); await sleep(300);
+    check(await ap.evaluate(() => { const l = document.querySelector(".mise-pointlabel"); return !!(l && l.getClientRects().length && l.textContent.trim()); }), "hovering the page labels its colour role");
+    await ap.click("#hint", { button: "right" }); await sleep(300);
+    if (await ap.locator(".mise-pointmenu [data-pointrole]").count()) { await ap.locator(".mise-pointmenu [data-pointrole]").first().click(); await sleep(300); }
+    check(await ap.evaluate(() => [...document.querySelectorAll("[data-fr-picker]")].some((e) => e.getClientRects().length)), "right-click on the page opens the colour popover");
+    await ap.keyboard.press("Escape");
     const offAdmin = areqs.filter((u) => !(u.startsWith(AO + "/") || u.startsWith("blob:") || u.startsWith("data:")));
     check(offAdmin.length === 0, `no off-origin requests with the panel open (${areqs.length} seen, ${offAdmin.length} outside)`);
     check(aprob.length === 0, "no page errors on the look page" + (aprob.length ? ": " + aprob[0] : ""));
