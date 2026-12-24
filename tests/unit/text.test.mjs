@@ -32,9 +32,11 @@ test("strict CSP: same-origin only", () => {
   assert.doesNotMatch(h, /https?:\/\//);
 });
 
-test("nothing in the page points at another site", () => {
+test("nothing in the page points at another site, except links to Ezra's own", () => {
   const html = read("index.html");
-  assert.doesNotMatch(html, /(src|href)="https?:/);
+  assert.doesNotMatch(html, /src="https?:/);
+  assert.doesNotMatch(html, /<link[^>]+href="https?:/);
+  assert.doesNotMatch(html, /href="https?:\/\/(?!ezrashively\.com\/)/); // a plain link is not a request
   assert.doesNotMatch(html, /<style|style="/, "inline style would break style-src 'self'");
 });
 
