@@ -47,3 +47,21 @@ The public page has no settings button. Its look comes from `look.css` (Fournee 
 - **Locally:** double-click `_for-ezra/set-look.cmd`. It starts a local-only server (`scripts/admin-server.mjs`, 127.0.0.1:4781) and opens `admin/index.html`, which holds Fournee's four-step panel in a right-hand drawer with the real explorer behind it. Publish writes `look.css` and `look.json` into the repo; commit and deploy. That file is the fallback an online look replaces.
 - `build.mjs` copies the whole font library (`admin/fonts`, about 7 MB, each family with its licence) to `dist/look-fonts`, so a look saved online can use any face. `admin/`, `functions/` and `edge/` are never copied to `dist/` (a test checks). `node scripts/vendor-panel.mjs` re-copies the panel (with Fournee's own `delivery/scripts/vendor-panel.mjs`, so the file list is Fournee's) and font library from Fournee and records the version in `admin/panel/FOURNEE_VERSION` and `vendor/FOURNEE-VERSION.txt`. Fournee's `scripts/upgrade-apps.mjs` finds it through `"fournee"` in `package.json`.
 - Deploy from this folder so wrangler finds `functions/` and `wrangler.toml`: `npx wrangler pages deploy dist --project-name brain-explorer --branch main` (use `--branch preview` to try it first).
+
+## Updating Fournee
+
+This app carries a copy of Fournee (colour, type and the settings panel) in `admin/panel/`, `vendor/`. Never edit those files: change Fournee, then update.
+
+- **Update:** `node scripts/vendor-panel.mjs` (named in `package.json` under `fournee`).
+- **Test after updating:** `npm test`.
+- **Easiest:** from the Fournee checkout run `node scripts/upgrade-apps.mjs` and pick this app. It updates on a new branch in a temp worktree, runs the tests and commits; it never pushes.
+
+Keep these true, or the next upgrade breaks (they all broke once on 2026-12-24):
+
+1. The update script reads Fournee from `FOURNEE_DIR` first, and only falls back to the `fournee` folder beside this repo.
+2. Updating leaves `FOURNEE_VERSION` (or `FOURNEE-VERSION.txt`) and `panel-files.json` in place. A build step that empties the panel folder must copy the panel in again.
+3. The test command passes in a fresh checkout after installing dependencies; it builds anything else it needs itself.
+4. If you change the build or test scripts, update the commands above and in `package.json`.
+
+Full rules: `docs/app-reference.md` in the Fournee repo.
+
